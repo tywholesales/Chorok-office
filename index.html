@@ -3545,7 +3545,7 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
       if (btn) btn.addEventListener('click', function () { switchTab(k); });
     });
 
-    /* ---------- 방 브리핑 ---------- */
+    /* ---------- '오늘' 화면 ---------- */
     const bbox = $('briefBody');
     if (bbox) {
       bbox.addEventListener('click', function (e) {
@@ -3579,7 +3579,7 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
         }
         if (el.hasAttribute('data-paste-open')) { openPaste(); return; }
         if (el.hasAttribute('data-paste-clear')) {
-          if (!window.confirm('이 방에 붙여넣은 브리핑 항목을 모두 지울까요?')) return;
+          if (!window.confirm('이 방에 넣은 내용을 모두 지울까요?')) return;
           bRoot(rid).items = [];
           save(); renderBrief(); renderTabCounts();
           toast('붙여넣은 항목을 지웠어요');
