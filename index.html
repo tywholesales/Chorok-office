@@ -604,7 +604,6 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 .t-kres li span{flex:0 0 auto;color:#7C7362;font-size:12.5px;font-weight:800}
 .t-kres.need li{flex-wrap:wrap}
 .t-kres.need li span{color:#B4492F}
-.t-kres.need li em{flex:1 0 100%;font-style:normal;font-size:11px;font-weight:700;color:#A39886}
 .t-cash{list-style:none;margin:0;padding:0}
 .t-cash li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;font-size:13.5px;font-weight:750;color:#4A4438}
 .t-cash li + li{border-top:1px solid #F4EDDE}
@@ -613,8 +612,8 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 .t-cash li.sum b{color:#2F6146;font-size:16px}
 .t-cash input{width:130px;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:#FCF8EF;font-size:13px;font-weight:800;text-align:right;outline:none}
 .t-cash input:focus{border-color:color-mix(in srgb, var(--green) 45%, #fff);background:#fff}
-.t-mini{border:1px solid var(--line-2);background:#FFFDF8;color:#6F6654;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
-.t-mini:hover{background:#fff}
+.t-small{border:1px solid var(--line-2);background:#FFFDF8;color:#6F6654;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
+.t-small:hover{background:#fff}
 .t-note{margin:10px 4px 0;font-size:11.5px;font-weight:700;color:#A39886;line-height:1.6;word-break:break-word}
 .t-empty{margin:4px 0 0;padding:16px 12px;border-radius:14px;border:1px dashed #E6DBC6;background:#FCF8EF;color:#A39886;font-size:12.5px;font-weight:700;line-height:1.6;text-align:center}
 .t-foot{display:flex;align-items:center;justify-content:flex-end;padding:0 4px}
@@ -2325,7 +2324,7 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
     }).join('');
     return section('📥 내가 넣은 것', items.length + '개',
       '<ul class="t-list">' + body + '</ul>' +
-      '<div class="t-acts"><button class="t-mini" type="button" data-paste-clear="1">모두 지우기</button></div>');
+      '<div class="t-acts"><button class="t-small" type="button" data-paste-clear="1">모두 지우기</button></div>');
   }
   function addFooter() {
     return '<div class="t-foot"><button class="t-add" type="button" data-paste-open="1">＋ 내용 추가</button></div>';
@@ -2603,7 +2602,7 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
           return '<li><span>' + r[1] + '</span><b>' + moneyText(cashValue(roomId, r[0])) + '</b></li>';
         }).join('') + '<li class="sum"><span>합계</span><b id="cashSum">' + cashTotal(roomId) + '</b></li></ul>';
     return section('💰 지점별 현금',
-      '<button class="t-mini" type="button" data-cash-edit="1">' + (cashEdit ? '완료' : '수정') + '</button>',
+      '<button class="t-small" type="button" data-cash-edit="1">' + (cashEdit ? '완료' : '수정') + '</button>',
       body + '<p class="t-note">금액을 넣으면 합계가 바로 계산돼요.</p>');
   }
   function todayTrust() {
