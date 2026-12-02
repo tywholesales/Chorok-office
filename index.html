@@ -3554,6 +3554,7 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
           '[data-cash-edit],[data-paste-open],[data-paste-clear],#kakaoParseBtn,#kakaoCopyBtn,#kakaoClearBtn,#kakaoSample'
         ) : null;
         if (!el || !activeRoom) return;
+        if (e.target.closest('a') && !el.hasAttribute('data-bapp')) return;
         const rid = activeRoom;
         if (el.hasAttribute('data-btoggle')) { bToggle(rid, el.getAttribute('data-btoggle')); return; }
         if (el.hasAttribute('data-bapp')) { briefOpenApp(el.getAttribute('data-bapp'), false); return; }
