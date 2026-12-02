@@ -593,6 +593,16 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 .t-done-line{margin:9px 0 0;font-size:11.5px;font-weight:800;color:var(--green)}
 .t-kakao textarea{width:100%;min-height:96px;padding:11px 12px;border-radius:13px;border:1px solid var(--line-2);background:#FCF8EF;font-size:13px;line-height:1.7;font-weight:650;resize:vertical;outline:none}
 .t-kakao textarea:focus{border-color:color-mix(in srgb, var(--green) 45%, #fff);background:#fff;box-shadow:0 0 0 3px rgba(62,122,88,.12)}
+.t-photo-note{margin:7px 0 0;font-size:11.5px;font-weight:700;color:#A39886;line-height:1.5;word-break:break-word}
+.t-thumbs{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.t-kimg{position:relative;margin:0;flex:0 0 auto;width:62px;height:62px;border-radius:12px;overflow:hidden;border:1px solid var(--line-2);background:#F4EEE0}
+.t-kimg img{display:block;width:100%;height:100%;object-fit:cover}
+.t-kimg-x{position:absolute;top:2px;right:2px;width:20px;height:20px;padding:0;border:0;border-radius:50%;background:rgba(43,40,34,.7);color:#fff;font-size:10px;line-height:1;display:grid;place-items:center;cursor:pointer}
+.t-kimg-x:hover{background:var(--danger)}
+.t-knote{margin:9px 0 0;padding:11px 12px;border-radius:12px;background:#FDF3E7;border:1px solid #EBD6B7;color:#8A6431;font-size:12px;font-weight:750;line-height:1.65;word-break:break-word}
+.t-knote .t-small{margin-top:8px}
+.t-kres li .t-kch{flex:0 0 auto;padding:2px 7px;border-radius:999px;background:#F1E9D8;color:#8A7C5E;font-size:10.5px;font-weight:900;line-height:1.5}
+.t-pill:disabled{opacity:.55;cursor:default}
 .t-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}
 .t-kres-sum{margin:12px 0 6px;font-size:12.5px;font-weight:750;color:#7C7362}
 .t-kres-sum b{color:var(--green);font-size:13.5px;font-weight:900}
@@ -2189,6 +2199,10 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
   const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
   let kakaoText = '';
   let kakaoRows = null;
+  let kakaoImgs = [];
+  let kakaoNotice = '';
+  let kakaoNoticeAction = false;
+  let kakaoBusy = false;
   let cashEdit = false;
 
   function bRoot(roomId) {
@@ -2387,18 +2401,24 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
     return todayHead(roomId) +
       checkSection(roomId, '📦 오늘 확인할 주문', orders, '오늘 확인할 주문이 없어요.') +
       '<section class="t-card">' +
-        '<h3 class="t-h">💬 저녁 카톡 주문 정리<span class="t-num">붙여넣고 정리하기</span></h3>' +
+        '<h3 class="t-h">💬 저녁 카톡 주문 정리<span class="t-num">붙여넣거나 사진으로</span></h3>' +
         '<div class="t-kakao">' +
           '<textarea id="kakaoInput" aria-label="카톡 주문 붙여넣기" placeholder="카톡 대화를 그대로 붙여넣으세요.&#10;예) 김사장 : 잡채 2개, 불고기 1kg 주세요">' + esc(kakaoText) + '</textarea>' +
+          '<input type="file" id="kakaoFile" accept="image/*" multiple hidden>' +
           '<div class="t-acts">' +
+            '<button class="t-pill" type="button" id="kakaoPhotoBtn">📷 사진 올리기</button>' +
             '<button class="t-pill pri" type="button" id="kakaoParseBtn">정리하기</button>' +
             '<button class="t-pill" type="button" id="kakaoCopyBtn">표 복사</button>' +
             '<button class="t-pill" type="button" id="kakaoClearBtn">지우기</button>' +
             '<button class="t-pill" type="button" id="kakaoSample">예시로 해보기</button>' +
           '</div>' +
+          (kakaoImgs.length
+            ? '<p class="t-photo-note">사진 ' + kakaoImgs.length + '장 올림 · 정리하기를 누르면 사진을 읽어요</p>'
+            : '') +
+          kakaoThumbsHtml() +
           '<div class="t-kres" id="kakaoResult"></div>' +
         '</div>' +
-        '<p class="t-note">수량이 없으면 지어내지 않고 알려 드려요.</p>' +
+        '<p class="t-note">수량이 없거나 사진이 흐리면 지어내지 않고 알려 드려요.</p>' +
       '</section>' +
       openRows(roomId) +
       pastedSection(roomId) +
@@ -2485,30 +2505,41 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
   function flagLabel(flag) {
     if (flag === '품명 없음') return '이름이 안 보여요';
     if (flag === '수량 없음') return '수량이 없어요';
+    if (flag === '확인 필요') return '확인 필요';
     return flag;
   }
   function renderKakaoResult() {
     const box = $('kakaoResult');
     if (!box) return;
-    if (!kakaoRows) { box.innerHTML = ''; return; }
+    let html = '';
+    if (kakaoNotice) {
+      html += '<p class="t-knote">' + esc(kakaoNotice) +
+        (kakaoNoticeAction ? '<br><button class="t-small" type="button" data-kset-open="1">⚙️ AI 설정 열기</button>' : '') +
+        '</p>';
+    }
+    if (!kakaoRows) { box.innerHTML = html; return; }
     const rows = kakaoRows.rows;
+    const showCh = kakaoRows.mode === 'photo';
     if (!rows.length) {
-      box.innerHTML = emptyMsg('정리할 주문을 찾지 못했어요. 품목과 수량이 있는 줄을 붙여넣어 주세요.');
+      box.innerHTML = html + emptyMsg(kakaoRows.emptyText || '정리할 주문을 찾지 못했어요. 품목과 수량이 있는 줄을 붙여넣어 주세요.');
       return;
     }
     const ok = rows.filter(function (r) { return !r.flag; });
     const flag = rows.filter(function (r) { return !!r.flag; });
-    let html = '<p class="t-kres-sum">' +
+    html += '<p class="t-kres-sum">' +
+      (kakaoRows.summary ? esc(kakaoRows.summary) + ' · ' : '') +
       (ok.length ? '<b>' + ok.length + '줄</b>을 정리했어요' : '정리된 줄이 없어요') +
       (flag.length ? ' · <em>확인 필요 ' + flag.length + '줄</em>' : '') + '</p>';
     if (ok.length) {
       html += '<ul class="t-kres">' + ok.map(function (r) {
-        return '<li><b>' + esc(r.name) + '</b><span>' + esc(r.qty + ' ' + r.unit) + '</span></li>';
+        return '<li>' + (showCh && r.channel ? '<span class="t-kch">' + esc(r.channel) + '</span>' : '') +
+          '<b>' + esc(r.name) + '</b><span>' + esc(r.qty + ' ' + r.unit) + '</span></li>';
       }).join('') + '</ul>';
     }
     if (flag.length) {
       html += '<ul class="t-kres need">' + flag.map(function (r) {
-        return '<li><b>' + esc(r.raw) + '</b><span>' + esc(flagLabel(r.flag)) + '</span></li>';
+        return '<li>' + (showCh && r.channel ? '<span class="t-kch">' + esc(r.channel) + '</span>' : '') +
+          '<b>' + esc(r.raw || r.name || '') + '</b><span>' + esc(flagLabel(r.flag)) + '</span></li>';
       }).join('') + '</ul>';
     }
     box.innerHTML = html;
@@ -2520,6 +2551,222 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
       return [r.channel, r.name, r.qty === null ? '' : r.qty + ' ' + r.unit, r.flag || ''].join('\t');
     }).join('\n');
     return head + '\n' + body;
+  }
+
+  /* ---------- 사진으로 정리 (사진 읽는 AI) ---------- */
+  const KAKAO_MAX_IMGS = 6;
+  const VISION_ORDER = ['openai', 'anthropic', 'gemini'];
+
+  function kakaoThumbsHtml() {
+    if (!kakaoImgs.length) return '';
+    return '<div class="t-thumbs" aria-label="올린 사진">' + kakaoImgs.map(function (im) {
+      return '<figure class="t-kimg"><img src="' + im.url + '" alt="' + esc(im.name || '주문 사진') + '" loading="lazy">' +
+        '<button type="button" class="t-kimg-x" data-kimg-del="' + esc(im.id) + '" aria-label="' + esc(im.name || '사진') + ' 빼기">✕</button></figure>';
+    }).join('') + '</div>';
+  }
+
+  /* 사진을 화면에 보이는 만큼만 줄여(최대 1600px JPEG) 빠르게 읽어 둔다. */
+  async function readPhoto(file) {
+    let src = null;
+    let objUrl = '';
+    if (window.createImageBitmap) {
+      try {
+        src = await createImageBitmap(file, { imageOrientation: 'from-image' })
+          .catch(function () { return createImageBitmap(file); });
+      } catch (e) { src = null; }
+    }
+    if (!src) {
+      src = await new Promise(function (resolve, reject) {
+        objUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = function () { resolve(img); };
+        img.onerror = function () {
+          URL.revokeObjectURL(objUrl);
+          objUrl = '';
+          reject(new Error('사진을 열지 못했어요'));
+        };
+        img.src = objUrl;
+      });
+    }
+    const w0 = src.width || src.naturalWidth || 0;
+    const h0 = src.height || src.naturalHeight || 0;
+    if (!w0 || !h0) throw new Error('사진 크기를 알 수 없어요');
+    const k = Math.min(1, 1600 / Math.max(w0, h0));
+    const w = Math.max(1, Math.round(w0 * k));
+    const h = Math.max(1, Math.round(h0 * k));
+    const cv = document.createElement('canvas');
+    cv.width = w;
+    cv.height = h;
+    const cx = cv.getContext('2d');
+    cx.fillStyle = '#ffffff';
+    cx.fillRect(0, 0, w, h);
+    cx.drawImage(src, 0, 0, w, h);
+    if (objUrl) URL.revokeObjectURL(objUrl);
+    if (src.close) { try { src.close(); } catch (e) {} }
+    const url = cv.toDataURL('image/jpeg', 0.82);
+    if (!/^data:image\/jpeg/.test(url)) throw new Error('사진을 바꾸지 못했어요');
+    return { id: uid(), name: String(file.name || '사진').slice(0, 80), url: url, w: w, h: h };
+  }
+
+  async function addKakaoFiles(fileList) {
+    const files = Array.prototype.slice.call(fileList || []).filter(function (f) {
+      return f && (/^image\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|bmp|heic|heif)$/i.test(f.name || ''));
+    });
+    if (!files.length) { toast('사진 파일을 골라 주세요'); return; }
+    const roomN = KAKAO_MAX_IMGS - kakaoImgs.length;
+    if (roomN <= 0) { toast('사진은 ' + KAKAO_MAX_IMGS + '장까지 올릴 수 있어요'); return; }
+    const use = files.slice(0, roomN);
+    let failed = '';
+    for (let i = 0; i < use.length; i++) {
+      try { kakaoImgs.push(await readPhoto(use[i])); }
+      catch (e) { failed = use[i].name || '사진'; }
+    }
+    if (files.length > use.length) toast('사진은 ' + KAKAO_MAX_IMGS + '장까지예요');
+    if (failed) toast('사진을 읽지 못했어요 · JPG나 PNG로 다시 저장해 주세요');
+    else if (kakaoImgs.length) toast('사진 ' + kakaoImgs.length + '장을 올렸어요');
+    if (activeRoom === 'kitchen') renderBrief();
+  }
+
+  function visionTarget() {
+    const c = agentCfg('leader');
+    if (c.provider !== 'demo' && keyOf(c.provider)) {
+      return { provider: c.provider, model: modelFor('leader') };
+    }
+    for (let i = 0; i < VISION_ORDER.length; i++) {
+      const p = VISION_ORDER[i];
+      if (keyOf(p)) {
+        return { provider: p, model: (state.settings.models || {})[p] || (PROVIDERS[p] || {}).models[0] || '' };
+      }
+    }
+    return null;
+  }
+
+  const VISION_SYSTEM = '너는 초록💚님의 엄마키친 방에서 주문 사진을 읽는 도우미다. ' +
+    '사진(카톡 대화 캡처·주문 메모·주문서)에서 주문 항목만 뽑아 정리한다. 규칙: ' +
+    '1) 사진에 실제로 보이는 것만 적는다. 보이지 않는 품목이나 수량을 만들지 않는다. ' +
+    '2) 수량이 흐리거나 잘렸거나 애매하면 qty 를 "확인 필요"로 쓰고 note 에 이유를 적는다. ' +
+    '3) 채널은 "매장"·"파머스마켓"·"카톡" 중 하나만 쓴다. 사진에서 알 수 없으면 "카톡". ' +
+    '4) 같은 품목이 여러 번 나오면 마지막에 말한 수량을 쓴다("3개 말고 5개" → 5개). ' +
+    '5) 인사·날짜·안내문·[사진] 같은 시스템 줄은 넣지 않는다. ' +
+    '6) 결과는 설명 없이 JSON 하나만 쓴다.';
+
+  function visionUserText(extra) {
+    return '사진에 있는 주문을 아래 형식의 JSON 하나로만 답해줘. 다른 말은 쓰지 마.\n' +
+      '{"items":[{"channel":"매장","name":"잡채","qty":"2","unit":"개","note":"","raw":"김사장: 잡채 2개 주세요"}]}\n' +
+      '· channel 은 매장 / 파머스마켓 / 카톡 중 하나\n' +
+      '· qty 에는 숫자만. 흐리거나 애매하면 "확인 필요"\n' +
+      '· 단위가 없으면 "개"\n' +
+      (extra ? '· 참고로 함께 적힌 글: ' + extra : '');
+  }
+
+  function visionRowsFromItems(items) {
+    const out = [];
+    items.forEach(function (x) {
+      if (!x || typeof x !== 'object') return;
+      const name = String(x.name || x.item || x.menu || x.product || '').trim();
+      const note = String(x.note || x.reason || '').trim();
+      const raw = String(x.raw || x.text || x.line || '').trim();
+      let qty = (x.qty === undefined || x.qty === null) ? '' : String(x.qty).trim();
+      if (/확인|모름|미확인|불명|\?/.test(qty)) qty = '';
+      let unit = String(x.unit || '').trim() || '개';
+      if (!name && !raw) return;
+      const chRaw = String(x.channel || x.store || '');
+      const channel = /파머스|farmer/i.test(chRaw) ? '파머스마켓'
+        : /매장|store|shop/i.test(chRaw) ? '매장' : '카톡';
+      out.push({
+        channel: channel,
+        name: (name || raw).slice(0, 80),
+        qty: qty || null,
+        unit: qty ? unit : '',
+        flag: qty ? '' : '확인 필요',
+        raw: raw || (name + (qty ? ' ' + qty + ' ' + unit : (note ? ' · ' + note : '')))
+      });
+    });
+    return out;
+  }
+
+  function parseVisionRows(text) {
+    const raw = String(text || '').trim();
+    if (!raw) return null;
+    const body = raw.replace(/^```[a-zA-Z]*\s*/, '').replace(/```\s*$/, '').trim();
+    const cands = [];
+    const bi = body.indexOf('{');
+    const be = body.lastIndexOf('}');
+    if (bi >= 0 && be > bi) cands.push(body.slice(bi, be + 1));
+    const ai = body.indexOf('[');
+    const ae = body.lastIndexOf(']');
+    if (ai >= 0 && ae > ai) cands.push(body.slice(ai, ae + 1));
+    for (let i = 0; i < cands.length; i++) {
+      try {
+        const j = JSON.parse(cands[i]);
+        const arr = Array.isArray(j) ? j : (j && (Array.isArray(j.items) ? j.items : (Array.isArray(j.rows) ? j.rows : null)));
+        if (arr) return visionRowsFromItems(arr);
+      } catch (e) { /* 그다음 형식 시도 */ }
+    }
+    return null;
+  }
+
+  async function runPhotoSort() {
+    if (kakaoBusy) { toast('사진을 읽는 중이에요'); return; }
+    const extra = String(kakaoText || '').trim().slice(0, 800);
+    const t = visionTarget();
+
+    /* 키가 없으면 사진을 읽는 시늉을 하지 않고, 무엇을 하면 되는지 알려 준다. */
+    if (!t || !t.model) {
+      kakaoNoticeAction = true;
+      kakaoNotice = "사진을 읽으려면 위 'AI 설정'에 OpenAI·클로드·제미나이 키를 1개만 넣어 주세요.";
+      kakaoRows = null;
+      if (extra) {
+        kakaoRows = parseKakao(extra);
+        kakaoRows.summary = '사진은 읽지 못했어요 · 적어 주신 글자만 정리했어요';
+      }
+      renderKakaoResult();
+      toast('사진을 읽으려면 AI 키가 필요해요');
+      return;
+    }
+
+    kakaoBusy = true;
+    kakaoNoticeAction = false;
+    kakaoNotice = '사진 ' + kakaoImgs.length + '장을 읽고 있어요…';
+    kakaoRows = null;
+    renderKakaoResult();
+    const btn = $('kakaoParseBtn');
+    if (btn) { btn.disabled = true; btn.textContent = '읽는 중…'; }
+    try {
+      const imgs = kakaoImgs.map(function (im) { return im.url; });
+      const answer = await apiRequest(t.provider, keyOf(t.provider), t.model,
+        VISION_SYSTEM, visionUserText(extra), 2000, { images: imgs, temperature: 0.2 });
+      if (activeRoom !== 'kitchen') return;
+      let rows = parseVisionRows(answer);
+      let summary = '사진 ' + imgs.length + '장';
+      if (!rows) {
+        const coarse = parseKakao(answer);
+        rows = coarse.rows;
+        summary = '사진 ' + imgs.length + '장 · 형식이 달라 글자만 정리했어요';
+      }
+      if (!rows.length) {
+        kakaoNotice = '사진에서 주문을 찾지 못했어요. 글자가 크게 보이는 사진으로 다시 해 보세요.';
+        kakaoRows = null;
+      } else {
+        kakaoNotice = '';
+        kakaoRows = { rows: rows, mode: 'photo', summary: summary, sourceLines: rows.length };
+      }
+      renderKakaoResult();
+      const okN = rows.filter(function (r) { return !r.flag; }).length;
+      const flagN = rows.filter(function (r) { return !!r.flag; }).length;
+      if (rows.length) toast(okN + '줄을 정리했어요' + (flagN ? ' · 확인 필요 ' + flagN + '줄' : ''));
+    } catch (err) {
+      if (activeRoom !== 'kitchen') return;
+      kakaoRows = null;
+      kakaoNotice = '사진을 읽지 못했어요 · ' + (err && err.message ? err.message : '다시 해 주세요') +
+        (err && err.detail ? ' (' + String(err.detail).slice(0, 80) + ')' : '');
+      renderKakaoResult();
+      toast('사진을 읽지 못했어요. 잠시 뒤 다시 해 보세요.');
+    } finally {
+      kakaoBusy = false;
+      const b2 = $('kakaoParseBtn');
+      if (b2) { b2.disabled = false; b2.textContent = '정리하기'; }
+    }
   }
 
   /* ============================================================
@@ -2948,23 +3195,38 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
     }).then(function (err) { throw err; });
   }
 
-  function apiRequest(provider, key, model, system, user, maxTokens) {
+  function dataB64(dataUrl) {
+    const s = String(dataUrl || '');
+    const i = s.indexOf(',');
+    return i >= 0 ? s.slice(i + 1) : s;
+  }
+
+  function apiRequest(provider, key, model, system, user, maxTokens, opts) {
     const label = (PROVIDERS[provider] || {}).label || provider;
     const limit = maxTokens || 1400;
+    const o = opts || {};
+    const shots = Array.isArray(o.images) ? o.images : [];
+    const temp = typeof o.temperature === 'number' ? o.temperature : 0.6;
+    const waitMs = shots.length ? 90000 : 60000;
     const timeout = new Promise(function (_, reject) {
-      setTimeout(function () { reject(apiError('timeout', label + ' 응답이 60초를 넘었습니다', '')); }, 60000);
+      setTimeout(function () { reject(apiError('timeout', label + ' 응답이 ' + (waitMs / 1000) + '초를 넘었습니다', '')); }, waitMs);
     });
 
     let req;
     if (provider === 'openai') {
+      const content = shots.length
+        ? [{ type: 'text', text: user }].concat(shots.map(function (im) {
+          return { type: 'image_url', image_url: { url: im, detail: 'high' } };
+        }))
+        : user;
       req = fetch('https://api.openai.com/v1/chat/completions', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + key },
         body: JSON.stringify({
           model: model,
-          temperature: 0.6,
+          temperature: temp,
           max_tokens: limit,
-          messages: [{ role: 'system', content: system }, { role: 'user', content: user }]
+          messages: [{ role: 'system', content: system }, { role: 'user', content: content }]
         })
       }).then(function (res) {
         if (!res.ok) return httpFailure(res, 'OpenAI ');
@@ -2975,6 +3237,11 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
         return String(out).trim();
       });
     } else if (provider === 'anthropic') {
+      const content = shots.length
+        ? shots.map(function (im) {
+          return { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: dataB64(im) } };
+        }).concat([{ type: 'text', text: user }])
+        : user;
       req = fetch('https://api.anthropic.com/v1/messages', {
         method: 'POST',
         headers: {
@@ -2985,9 +3252,10 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
         },
         body: JSON.stringify({
           model: model,
+          temperature: temp,
           max_tokens: limit,
           system: system,
-          messages: [{ role: 'user', content: user }]
+          messages: [{ role: 'user', content: content }]
         })
       }).then(function (res) {
         if (!res.ok) return httpFailure(res, 'Anthropic ');
@@ -2999,13 +3267,18 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
       });
     } else if (provider === 'gemini') {
       const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key);
+      const parts = shots.length
+        ? shots.map(function (im) {
+          return { inline_data: { mime_type: 'image/jpeg', data: dataB64(im) } };
+        }).concat([{ text: user }])
+        : [{ text: user }];
       req = fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           systemInstruction: { parts: [{ text: system }] },
-          contents: [{ role: 'user', parts: [{ text: user }] }],
-          generationConfig: { temperature: 0.6, maxOutputTokens: limit }
+          contents: [{ role: 'user', parts: parts }],
+          generationConfig: { temperature: temp, maxOutputTokens: limit }
         })
       }).then(function (res) {
         if (!res.ok) return httpFailure(res, 'Gemini ');
@@ -3551,7 +3824,8 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
       bbox.addEventListener('click', function (e) {
         const el = e.target && e.target.closest ? e.target.closest(
           '[data-btoggle],[data-bapp],[data-bapp-pv],[data-bchoice],[data-bitoggle],[data-bdel],' +
-          '[data-cash-edit],[data-paste-open],[data-paste-clear],#kakaoParseBtn,#kakaoCopyBtn,#kakaoClearBtn,#kakaoSample'
+          '[data-cash-edit],[data-paste-open],[data-paste-clear],#kakaoParseBtn,#kakaoCopyBtn,#kakaoClearBtn,#kakaoSample,' +
+          '#kakaoPhotoBtn,[data-kimg-del],[data-kset-open]'
         ) : null;
         if (!el || !activeRoom) return;
         if (e.target.closest('a') && !el.hasAttribute('data-bapp')) return;
@@ -3588,6 +3862,9 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
 
         if (el.id === 'kakaoParseBtn') {
           kakaoText = $('kakaoInput') ? $('kakaoInput').value : '';
+          if (kakaoImgs.length) { runPhotoSort(); return; }
+          kakaoNotice = '';
+          kakaoNoticeAction = false;
           kakaoRows = parseKakao(kakaoText);
           renderKakaoResult();
           const okN = kakaoRows.rows.filter(function (r) { return !r.flag; }).length;
@@ -3596,6 +3873,18 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
           else toast(okN + '줄을 정리했어요' + (flagN ? ' · 확인 필요 ' + flagN + '줄' : ''));
           return;
         }
+        if (el.id === 'kakaoPhotoBtn') {
+          const f = $('kakaoFile');
+          if (f) f.click();
+          return;
+        }
+        if (el.hasAttribute('data-kimg-del')) {
+          const id = el.getAttribute('data-kimg-del');
+          kakaoImgs = kakaoImgs.filter(function (x) { return x.id !== id; });
+          renderBrief();
+          return;
+        }
+        if (el.hasAttribute('data-kset-open')) { openSettings(); return; }
         if (el.id === 'kakaoCopyBtn') {
           const tsv = kakaoToTSV();
           if (!tsv) { toast('먼저 정리하기를 눌러 주세요'); return; }
@@ -3605,8 +3894,12 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
         if (el.id === 'kakaoClearBtn') {
           kakaoText = '';
           kakaoRows = null;
+          kakaoImgs = [];
+          kakaoNotice = '';
+          kakaoNoticeAction = false;
           if ($('kakaoInput')) $('kakaoInput').value = '';
-          renderKakaoResult();
+          renderBrief();
+          toast('글자와 사진을 지웠어요');
           return;
         }
         if (el.id === 'kakaoSample') {
@@ -3615,6 +3908,13 @@ window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지
           toast('예시를 넣었어요 · 정리하기를 눌러 보세요');
           return;
         }
+      });
+      bbox.addEventListener('change', function (e) {
+        const t = e.target;
+        if (!t || t.id !== 'kakaoFile') return;
+        const picked = Array.prototype.slice.call(t.files || []);
+        t.value = '';
+        if (picked.length) addKakaoFiles(picked);
       });
       bbox.addEventListener('input', function (e) {
         const t = e.target;
