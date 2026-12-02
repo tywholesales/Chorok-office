@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#F7F3EA">
 <meta name="color-scheme" content="light">
-<title>초록💚 작업방 지도</title>
+<title>초록💚 작업방</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%233E7A58'/%3E%3Ctext x='32' y='45' font-size='34' text-anchor='middle'%3E%F0%9F%8C%BF%3C/text%3E%3C/svg%3E">
 <style>
 :root{
@@ -539,124 +539,87 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
   color:#8A6431;font-size:12px;font-weight:700;line-height:1.6;
 }
 
-/* ---------- briefing tab ---------- */
+/* ---------- today tab ---------- */
 #panel-brief{min-width:0}
 #panel-brief[hidden]{display:none}
-.brief{display:flex;flex-direction:column;gap:12px;min-width:0}
-.b-t{font-size:15px;font-weight:800;letter-spacing:-.01em;margin:0;display:flex;align-items:center;gap:6px}
-.b-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
-.b-top .b-sub{font-size:11px;font-weight:750;color:#A39886}
-.b-top .b-sp{flex:1}
-.b-block{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:14px 14px 13px;box-shadow:0 10px 24px -26px rgba(90,70,34,.8);min-width:0}
-.b-bhead{display:flex;align-items:center;gap:7px;margin-bottom:10px;flex-wrap:wrap}
-.b-bhead h3{margin:0;font-size:14px;font-weight:800;letter-spacing:-.01em}
-.b-bhead .meta{font-size:11px;font-weight:800;color:#9A9081}
-.b-bhead .b-sp{flex:1}
-.b-empty{display:grid;gap:4px}
-.b-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:900;background:#F1E9D8;color:#8A7C5E;white-space:nowrap}
-.b-chip[data-tone="red"]{background:#FBE9E3;color:#B4492F}
-.b-chip[data-tone="amber"]{background:#FCF1D9;color:#9A6A15}
-.b-chip[data-tone="green"]{background:#E9F1EA;color:#2F6146}
-.b-chip[data-tone="violet"]{background:#F0E9F7;color:#6C4F94}
-.b-chip[data-tone="blue"]{background:#E8EEF8;color:#3C63A0}
-.b-ksum{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px}
-
-/* schedule cards */
-.b-sched{display:flex;gap:11px;padding:11px;border-radius:15px;background:#FCF8EF;border:1px solid #EFE7D6}
-.b-sched + .b-sched{margin-top:8px}
-.b-sched.done{opacity:.6}
-.b-date{flex:0 0 54px;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:12px;background:#fff;border:1px solid var(--line);padding:6px 4px}
-.b-date b{font-size:14px;font-weight:900;font-variant-numeric:tabular-nums}
-.b-date span{font-size:10px;font-weight:800;color:#9A9081}
-.b-date em{font-size:9.5px;font-weight:900;color:#B4492F;font-style:normal;margin-top:2px}
-.b-sbody{flex:1;min-width:0}
-.b-stitle{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13.5px;font-weight:800;line-height:1.45;word-break:break-word}
-.b-smeta{margin-top:3px;font-size:11.5px;font-weight:700;color:#8A8171;line-height:1.6;word-break:break-word}
-.b-acts{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:8px}
-.b-acts .mini-btn{font-size:11px;padding:6px 10px}
-
-/* checkable rows */
-.b-items{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.b-item{display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border-radius:13px;background:#FCF8EF;border:1px solid #EFE7D6;min-width:0}
-.b-item.done{opacity:.55}
-.b-item.done .b-itext b{text-decoration:line-through;color:#A79C89}
-.b-tick{flex:0 0 20px;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.6px solid #CBBD9F;background:#fff;color:transparent;font-size:12px;font-weight:900;display:grid;place-items:center;cursor:pointer;padding:0}
-.b-item.done .b-tick{background:var(--green);border-color:var(--green);color:#fff}
-.b-itext{flex:1;min-width:0}
-.b-itext b{display:block;font-size:13px;font-weight:750;line-height:1.55;color:#3C3730;word-break:break-word}
-.b-itext span{display:block;margin-top:2px;font-size:10.5px;font-weight:700;color:#A39886;word-break:break-word}
-.b-itext a{color:var(--green);font-weight:800;text-decoration:none}
-.b-del{flex:0 0 24px;width:24px;height:24px;border:0;background:transparent;border-radius:8px;color:#B9AC96;cursor:pointer;font-size:13px;line-height:1;display:grid;place-items:center;padding:0}
-.b-del:hover{color:var(--danger);background:#FBEDE7}
-.b-group{margin-top:10px}
-.b-notes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
-.b-notes li{position:relative;padding:9px 11px 9px 26px;border-radius:13px;background:#FCF8EF;border:1px solid #EFE7D6;font-size:12px;font-weight:700;line-height:1.65;color:#4A4438;word-break:break-word}
-.b-notes li:before{content:'•';position:absolute;left:11px;top:8px;color:var(--green);font-weight:900}
-.b-group h4{margin:0 0 6px;font-size:11px;font-weight:900;color:#8B8170;letter-spacing:.01em}
-
-/* weekday cycle */
-.b-cycle{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
-.b-cycle li{display:grid;grid-template-columns:26px 1fr auto;gap:8px;align-items:center;padding:7px 9px;border-radius:11px;background:#FCF8EF;border:1px solid #EFE7D6;font-size:11.5px;font-weight:700;color:#6F6654}
-.b-cycle li[data-today="true"]{background:#F4F8F2;border-color:#CFE0D2;box-shadow:0 0 0 1px rgba(62,122,88,.14) inset}
-.b-cycle li > b{font-size:13px;font-weight:900;color:#4A4438;text-align:center}
-.b-corders{min-width:0;word-break:break-word}
-.b-cycle li > em{grid-column:2 / span 2;font-style:normal;font-size:10.5px;font-weight:700;color:#A39886}
-
-/* exceptions */
-.b-ex{padding:11px;border-radius:14px;background:#FCF8EF;border:1px solid #EFE7D6}
-.b-ex + .b-ex{margin-top:8px}
-.b-ex.done{opacity:.6}
-.b-extop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:12px;font-weight:800;line-height:1.5;word-break:break-word}
-.b-exmatch{margin-top:6px;display:flex;flex-wrap:wrap;gap:5px}
-.b-exmatch span{font-size:10.5px;font-weight:750;color:#6F6654;background:#fff;border:1px solid var(--line);border-radius:7px;padding:3px 7px}
-.b-exnote{margin-top:6px;font-size:11px;font-weight:700;color:#8A8171;line-height:1.65;word-break:break-word}
-
-/* kakao sorter */
-.b-kakao textarea{width:100%;min-height:92px;padding:11px 12px;border-radius:13px;border:1px solid var(--line-2);background:#FCF8EF;font-size:12.5px;line-height:1.7;font-weight:650;resize:vertical;outline:none}
-.b-kakao textarea:focus{border-color:color-mix(in srgb, var(--green) 45%, #fff);background:#fff;box-shadow:0 0 0 3px rgba(62,122,88,.12)}
-.b-kres{margin-top:10px}
-.b-scroll{overflow-x:auto;min-width:0;-webkit-overflow-scrolling:touch;border-radius:10px}
-.b-table{width:100%;border-collapse:collapse;font-size:11.5px;font-weight:700}
-.b-table th,.b-table td{border:1px solid #EBE1CC;padding:5px 7px;text-align:left;vertical-align:top;word-break:break-word}
-.b-table th{background:#F6F0E1;color:#6B6047;font-weight:900;white-space:nowrap}
-
-/* decision cards */
-.b-dec{padding:12px;border-radius:15px;background:var(--paper);border:1px solid var(--line);box-shadow:0 8px 20px -24px rgba(90,70,34,.9)}
-.b-dec + .b-dec{margin-top:8px}
-.b-dec.chosen{border-color:#BFD4C3;background:#F7FBF6}
-.b-dectop{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.b-decch{margin-left:auto;font-size:10px;font-weight:800;color:#A39886;white-space:nowrap}
-.b-dectitle{margin:7px 0 0;font-size:13.5px;font-weight:800;line-height:1.45;word-break:break-word}
-.b-decsum{margin:4px 0 0;font-size:11.5px;font-weight:700;color:#7C7362;line-height:1.65;word-break:break-word}
-.b-decstate{margin:7px 0 0;font-size:10.5px;font-weight:800;color:var(--green)}
-.b-choice{flex:0 0 auto;border:1px solid var(--line-2);background:#FFFDF8;color:#6F6654;font-size:11.5px;font-weight:800;padding:6px 11px;border-radius:999px;cursor:pointer;transition:background .15s,transform .15s}
-.b-choice:hover{background:#fff;transform:translateY(-1px)}
-.b-choice[aria-pressed="true"]{background:linear-gradient(160deg,#4E8C67,#33704F);color:#fff;border-color:transparent;box-shadow:0 8px 16px -12px rgba(50,110,80,.9)}
-.b-more{margin-top:8px}
-.b-more > summary{cursor:pointer;font-size:11px;font-weight:800;color:#8B8170;padding:6px 2px}
-
-/* trust ledger + pillar seg */
-.b-seg{display:flex;gap:4px;padding:4px;background:#F0E8D8;border-radius:13px;min-width:0}
-.b-seg button{flex:1;min-width:0;border:0;background:transparent;padding:8px 4px;border-radius:10px;font-size:11.5px;font-weight:800;color:#7A7059;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s}
-.b-seg button[aria-pressed="true"]{background:#FFFDF9;color:var(--ink);box-shadow:0 3px 8px -5px rgba(90,70,34,.6)}
-.b-ledger{width:100%;min-width:480px;border-collapse:collapse;font-size:11.5px}
-.b-ledger th,.b-ledger td{border:1px solid #EBE1CC;padding:5px 6px;text-align:right;font-weight:800;white-space:nowrap}
-.b-ledger thead th{background:#F6F0E1;color:#6B6047;font-size:10px;font-weight:900}
-.b-ledger tbody th{text-align:left;background:#FCF8EF;color:#6F6654}
-.b-ledger input{width:72px;padding:5px 6px;border-radius:8px;border:1px solid var(--line-2);background:#fff;font-size:11px;font-weight:800;text-align:right;outline:none}
-.b-ledger input:focus{border-color:color-mix(in srgb, var(--green) 45%, #fff);box-shadow:0 0 0 2px rgba(62,122,88,.12)}
-.b-sum{background:#F4F8F2;color:#2F6146;font-weight:900}
-
-/* golf qa */
-.b-bar{height:6px;border-radius:99px;background:#EFE7D5;overflow:hidden;margin:2px 0 5px}
-.b-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#5AA377,#3E7A58);transition:width .3s ease}
-.b-qalbl{display:flex;justify-content:space-between;gap:8px;font-size:10.5px;font-weight:800;color:#9A9081}
-.b-qagrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:9px}
-.b-qagrid label{display:flex;flex-direction:column;gap:3px;font-size:10px;font-weight:800;color:#8A8171;min-width:0}
-.b-qagrid input{width:100%;min-width:0;padding:6px;border-radius:9px;border:1px solid var(--line-2);background:#FCF8EF;font-size:12px;font-weight:800;text-align:center;outline:none}
-.b-qagrid input:focus{border-color:color-mix(in srgb, var(--green) 45%, #fff);background:#fff}
-.b-note{margin:9px 0 0;padding:9px 11px;border-radius:12px;background:#FDF8EC;border:1px solid #EFE2C4;color:#8A6431;font-size:11px;font-weight:750;line-height:1.7;word-break:break-word}
-.b-note b{color:#7A5A24}
+.today{display:flex;flex-direction:column;gap:16px;min-width:0;padding:2px 0 10px}
+.t-day{margin:0 4px;font-size:12.5px;font-weight:800;color:#A39886;letter-spacing:-.01em}
+.t-card{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:16px 16px 14px;min-width:0;box-shadow:0 10px 24px -32px rgba(90,70,34,.7)}
+.t-h{margin:0 0 8px;font-size:14.5px;font-weight:800;letter-spacing:-.01em;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.t-h .t-num{margin-left:auto;font-size:11.5px;font-weight:800;color:#A39886;white-space:nowrap}
+.t-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;min-width:0}
+.t-row{display:flex;align-items:flex-start;gap:11px;padding:10px 2px;min-width:0}
+.t-row + .t-row{border-top:1px solid #F4EDDE}
+.t-row.done .t-txt b{color:#A79C89;text-decoration:line-through}
+.t-check{flex:0 0 26px;width:26px;height:26px;border-radius:9px;border:1.8px solid #CFC1A4;background:#fff;color:transparent;font-size:14px;font-weight:900;display:grid;place-items:center;cursor:pointer;padding:0;transition:background .15s,border-color .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.t-row.done .t-check{background:var(--green);border-color:var(--green);color:#fff}
+.t-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;cursor:pointer}
+.t-txt b{font-size:14.5px;font-weight:750;line-height:1.45;color:#33302A;word-break:break-word}
+.t-txt em{font-style:normal;font-size:11.5px;font-weight:700;color:#A39886;line-height:1.55;word-break:break-word}
+.t-txt em a{color:var(--green);font-weight:800;text-decoration:none}
+.t-chip{flex:0 0 auto;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:900;background:#FBE9E3;color:#B4492F;white-space:nowrap}
+.t-chip.soft{background:#F0E9F7;color:#6C4F94}
+.t-x{flex:0 0 26px;width:26px;height:26px;border:0;background:transparent;border-radius:8px;color:#B9AC96;cursor:pointer;font-size:13px;line-height:1;display:grid;place-items:center;padding:0}
+.t-x:hover{color:var(--danger);background:#FBEDE7}
+.t-sched{display:flex;align-items:flex-start;gap:12px;padding:11px 2px;min-width:0}
+.t-sched + .t-sched{border-top:1px solid #F4EDDE}
+.t-date{flex:0 0 46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:7px 0;border-radius:12px;background:#FBF7EC;border:1px solid #EFE6D3}
+.t-date b{font-size:14px;font-weight:900;color:#3C3730;font-variant-numeric:tabular-nums;line-height:1.1}
+.t-date em{font-style:normal;font-size:10.5px;font-weight:800;color:#A39886}
+.t-stxt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.t-stxt b{font-size:14px;font-weight:800;line-height:1.45;color:#33302A;word-break:break-word}
+.t-stxt span{font-size:12px;font-weight:700;color:#7C7362;line-height:1.5;word-break:break-word}
+.t-stxt em{font-style:normal;font-size:11.5px;font-weight:700;color:#A39886;line-height:1.5;word-break:break-word}
+.t-map{flex:0 0 auto;align-self:center;border:1px solid var(--line-2);background:#FFFDF8;color:#5C6B57;font-size:11.5px;font-weight:800;padding:8px 12px;border-radius:999px;text-decoration:none;white-space:nowrap}
+.t-map:hover{background:#fff}
+.t-open{display:flex;align-items:center;gap:10px;padding:9px 2px;min-width:0}
+.t-open + .t-open{border-top:1px solid #F4EDDE}
+.t-ico{flex:0 0 32px;width:32px;height:32px;border-radius:11px;display:grid;place-items:center;font-size:16px;background:color-mix(in srgb, var(--c,#3E7A58) 13%, #fff);border:1px solid color-mix(in srgb, var(--c,#3E7A58) 20%, #fff)}
+.t-open > b{flex:1;min-width:0;font-size:14px;font-weight:800;color:#33302A;word-break:break-word}
+.t-pills{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}
+.t-pill{display:inline-flex;align-items:center;border:1px solid var(--line-2);background:#FFFDF8;color:#5C6B57;font-size:11.5px;font-weight:800;padding:7px 11px;border-radius:999px;cursor:pointer;text-decoration:none;white-space:nowrap;min-height:34px}
+.t-pill:hover{background:#fff}
+.t-pill.pri{background:linear-gradient(160deg,#4E8C67,#33704F);color:#fff;border-color:transparent}
+.t-dec{padding:12px 2px;min-width:0}
+.t-dec + .t-dec{border-top:1px solid #F4EDDE}
+.t-dq{margin:7px 0 0;font-size:15px;font-weight:800;line-height:1.45;color:#33302A;word-break:break-word}
+.t-ds{margin:4px 0 0;font-size:12.5px;font-weight:700;color:#7C7362;line-height:1.6;word-break:break-word}
+.t-choices{display:flex;flex-wrap:wrap;gap:7px;margin-top:11px}
+.t-choice{display:inline-flex;align-items:center;border:1px solid var(--line-2);background:#FFFDF8;color:#5C6B57;font-size:12.5px;font-weight:800;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:38px;text-decoration:none;white-space:nowrap}
+.t-choice:hover{background:#fff}
+.t-choice[aria-pressed="true"]{background:linear-gradient(160deg,#4E8C67,#33704F);color:#fff;border-color:transparent;box-shadow:0 8px 16px -12px rgba(50,110,80,.9)}
+.t-choice.link{color:var(--green);border-style:dashed}
+.t-dec.chosen{background:#FBFAF5;border-radius:14px}
+.t-done-line{margin:9px 0 0;font-size:11.5px;font-weight:800;color:var(--green)}
+.t-kakao textarea{width:100%;min-height:96px;padding:11px 12px;border-radius:13px;border:1px solid var(--line-2);background:#FCF8EF;font-size:13px;line-height:1.7;font-weight:650;resize:vertical;outline:none}
+.t-kakao textarea:focus{border-color:color-mix(in srgb, var(--green) 45%, #fff);background:#fff;box-shadow:0 0 0 3px rgba(62,122,88,.12)}
+.t-acts{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:9px}
+.t-kres-sum{margin:12px 0 6px;font-size:12.5px;font-weight:750;color:#7C7362}
+.t-kres-sum b{color:var(--green);font-size:13.5px;font-weight:900}
+.t-kres-sum em{font-style:normal;color:#B4492F;font-weight:800}
+.t-kres{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.t-kres li{display:flex;align-items:baseline;gap:8px;padding:7px 2px;font-size:13.5px;font-weight:750}
+.t-kres li + li{border-top:1px solid #F4EDDE}
+.t-kres li b{flex:1;min-width:0;font-weight:800;color:#33302A;word-break:break-word}
+.t-kres li span{flex:0 0 auto;color:#7C7362;font-size:12.5px;font-weight:800}
+.t-kres.need li{flex-wrap:wrap}
+.t-kres.need li span{color:#B4492F}
+.t-kres.need li em{flex:1 0 100%;font-style:normal;font-size:11px;font-weight:700;color:#A39886}
+.t-cash{list-style:none;margin:0;padding:0}
+.t-cash li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px;font-size:13.5px;font-weight:750;color:#4A4438}
+.t-cash li + li{border-top:1px solid #F4EDDE}
+.t-cash li b{font-size:14.5px;font-weight:900;color:#33302A;font-variant-numeric:tabular-nums}
+.t-cash li.sum{margin-top:2px;padding-top:12px;border-top:1.6px solid #E2D6BE;color:#2F6146;font-weight:900}
+.t-cash li.sum b{color:#2F6146;font-size:16px}
+.t-cash input{width:130px;min-width:0;padding:8px 10px;border-radius:10px;border:1px solid var(--line-2);background:#FCF8EF;font-size:13px;font-weight:800;text-align:right;outline:none}
+.t-cash input:focus{border-color:color-mix(in srgb, var(--green) 45%, #fff);background:#fff}
+.t-mini{border:1px solid var(--line-2);background:#FFFDF8;color:#6F6654;font-size:11.5px;font-weight:800;padding:5px 10px;border-radius:999px;cursor:pointer}
+.t-mini:hover{background:#fff}
+.t-note{margin:10px 4px 0;font-size:11.5px;font-weight:700;color:#A39886;line-height:1.6;word-break:break-word}
+.t-empty{margin:4px 0 0;padding:16px 12px;border-radius:14px;border:1px dashed #E6DBC6;background:#FCF8EF;color:#A39886;font-size:12.5px;font-weight:700;line-height:1.6;text-align:center}
+.t-foot{display:flex;align-items:center;justify-content:flex-end;padding:0 4px}
+.t-add{border:0;background:transparent;color:#9A9081;font-size:12.5px;font-weight:800;cursor:pointer;padding:8px 4px;border-radius:8px}
+.t-add:hover{color:var(--green);background:#F1EDE2}
 
 /* paste modal */
 .paste-card{width:min(560px,100%);max-height:min(90vh,760px);overflow-y:auto}
@@ -729,17 +692,20 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
   .agent-chip .prov{display:none}
 }
 @media (max-width:720px){
-  .b-qagrid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .b-block{padding:12px 12px 11px;border-radius:17px}
-  .b-sched{gap:9px;padding:10px}
-  .b-date{flex-basis:46px}
-  .b-seg button{font-size:10.5px}
+  .today{gap:13px}
+  .t-card{padding:14px 13px 12px;border-radius:18px}
+  .t-sched{gap:10px;padding:10px 2px}
+  .t-date{flex-basis:44px}
+  .t-txt b{font-size:14px}
+  .t-dq{font-size:14.5px}
+  .t-open{flex-wrap:wrap}
+  .t-open > b{flex:1 1 auto}
+  .t-pills{width:100%;justify-content:flex-start;padding-left:42px}
   .paste-card{margin:12px;max-height:88vh}
 }
 @media (max-width:520px){
   .tab .t-full{display:none}
   .tab .t-mini{display:inline}
-  .b-ledger{min-width:420px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
@@ -752,7 +718,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
     <div class="brand">
       <div class="badge" aria-hidden="true">🌿</div>
       <div>
-        <h1>초록💚 작업방 지도</h1>
+        <h1>초록💚 작업방</h1>
         <p>방을 눌러 들어가세요</p>
       </div>
     </div>
@@ -764,7 +730,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 
   <main class="mapcard">
     <div class="card-top">
-      <span class="eyebrow">초록💚 작업방 · 4 ROOMS · MULTI-AI</span>
+      <span class="eyebrow">오늘 챙길 것을 방마다 모아 두었어요</span>
       <button class="backup-btn" id="backupBtn" type="button">💾 백업</button>
     </div>
     <div class="map-panel">
@@ -774,13 +740,13 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
     </div>
   </main>
 
-  <p class="hint">핀을 누르면 방 화면이 열립니다 · 방마다 팀장 AI와 팀원 AI 3명이 함께 일하고, 앱 허브에서 바로 실행합니다</p>
+  <p class="hint">방을 누르면 오늘 할 일과 바로 열 앱이 나와요</p>
   <div id="warnSlot"></div>
 
   <footer class="foot">
     <div class="rule"></div>
-    <div class="line">초록💚 작업방 · 우리집 · 엄마키친 · 미나리 · Trust Y</div>
-    <p class="note">모든 기록과 API 키는 이 기기의 브라우저 저장소에만 남습니다. 기기를 바꾸거나 저장소를 지울 때는 💾 백업으로 JSON 파일을 받아 두세요.</p>
+    <div class="line">우리집 · 엄마키친 · 미나리 · Trust Y</div>
+    <p class="note">모든 기록은 이 기기에만 저장돼요. 기기를 바꾸기 전에는 💾 백업으로 저장해 두세요.</p>
   </footer>
 </div>
 
@@ -797,16 +763,16 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
     </div>
 
     <div class="tabs" role="tablist" aria-label="방 기능">
-      <button class="tab" role="tab" id="tab-brief" aria-selected="true" aria-controls="panel-brief" data-tab="brief"><span class="t-full">📋 브리핑</span><span class="t-mini">브리핑</span> <span class="tcount" id="countBrief" hidden>0</span></button>
-      <button class="tab" role="tab" id="tab-memo" aria-selected="false" aria-controls="panel-memo" data-tab="memo"><span class="t-full">📝 메모 · 체크</span><span class="t-mini">메모</span> <span class="tcount" id="countMemo" hidden>0</span></button>
+      <button class="tab" role="tab" id="tab-brief" aria-selected="true" aria-controls="panel-brief" data-tab="brief"><span class="t-full">✨ 오늘</span><span class="t-mini">오늘</span> <span class="tcount" id="countBrief" hidden>0</span></button>
+      <button class="tab" role="tab" id="tab-memo" aria-selected="false" aria-controls="panel-memo" data-tab="memo"><span class="t-full">📝 메모</span><span class="t-mini">메모</span> <span class="tcount" id="countMemo" hidden>0</span></button>
       <button class="tab" role="tab" id="tab-ai" aria-selected="false" aria-controls="panel-ai" data-tab="ai"><span class="t-full">🤖 AI 작업방</span><span class="t-mini">AI</span></button>
-      <button class="tab" role="tab" id="tab-apps" aria-selected="false" aria-controls="panel-apps" data-tab="apps"><span class="t-full">📱 앱 · 링크</span><span class="t-mini">앱</span> <span class="tcount" id="countLinks" hidden>0</span></button>
+      <button class="tab" role="tab" id="tab-apps" aria-selected="false" aria-controls="panel-apps" data-tab="apps"><span class="t-full">📱 앱</span><span class="t-mini">앱</span> <span class="tcount" id="countLinks" hidden>0</span></button>
     </div>
 
     <div class="room-body" id="roomBody">
       <!-- brief -->
       <section class="panel" id="panel-brief" role="tabpanel" aria-labelledby="tab-brief">
-        <div class="brief" id="briefBody"></div>
+        <div class="today" id="briefBody"></div>
       </section>
 
       <!-- memo -->
@@ -849,7 +815,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
       <section class="panel ai-panel" id="panel-ai" role="tabpanel" aria-labelledby="tab-ai" hidden>
         <div class="ai-head">
           <div class="ai-team" id="aiTeam" aria-label="이 방의 AI 팀"></div>
-          <button class="mini-btn" id="aiSettingsBtn" type="button">⚙️ API 설정</button>
+          <button class="mini-btn" id="aiSettingsBtn" type="button">⚙️ AI 설정</button>
         </div>
         <div class="ai-run" id="runBar" hidden>
           <span class="spin" aria-hidden="true"></span>
@@ -872,8 +838,8 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
       <section class="panel" id="panel-apps" role="tabpanel" aria-labelledby="tab-apps" hidden>
         <div class="hub-head" id="hubHead">
           <div>
-            <h3>📱 앱 · 링크 허브</h3>
-            <p id="hubSub">이 방에서 바로 쓰는 앱입니다. 카드를 누르면 새 탭에서 열립니다.</p>
+            <h3>📱 앱과 링크</h3>
+            <p id="hubSub">앱을 누르면 새 탭에서 열려요.</p>
           </div>
           <button class="mini-btn" id="pvBack" type="button" hidden>← 앱 목록</button>
         </div>
@@ -909,19 +875,19 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
   <div class="set-card" role="dialog" aria-modal="true" aria-labelledby="setTitle">
     <div class="set-head">
       <div style="flex:1">
-        <h3 id="setTitle">⚙️ API 설정</h3>
-        <p>팀장 1명 + 팀원 3명의 AI를 <b>각각 다른 제공자</b>로 붙일 수 있습니다. 키는 이 브라우저에만 저장되고, 대화는 해당 제공자에게만 전송됩니다.</p>
+        <h3 id="setTitle">⚙️ AI 설정</h3>
+        <p>팀장 1명과 팀원 3명의 AI를 각각 다른 회사 제품으로 연결할 수 있어요. 키는 이 기기에만 저장돼요.</p>
       </div>
       <button class="room-close" id="setClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="set-body">
       <div class="seg" role="group" aria-label="실행 모드">
-        <button type="button" id="modeDemo" aria-pressed="true">🎭 데모 모드</button>
-        <button type="button" id="modeApi" aria-pressed="false">🔌 실제 API</button>
+        <button type="button" id="modeDemo" aria-pressed="true">🎭 연습 모드</button>
+        <button type="button" id="modeApi" aria-pressed="false">🔌 실제 AI 연결</button>
       </div>
 
       <div class="set-sect">
-        <h4>제공자 키 <span>비워 두면 그 제공자는 데모로 답합니다</span></h4>
+        <h4>AI 회사 키 <span>비워 두면 연습 모드로 답해요</span></h4>
         <div class="prov-row" data-provider="openai">
           <div class="prov-top"><b>OpenAI</b><span class="state">키 없음</span></div>
           <div class="prov-fields">
@@ -946,12 +912,12 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
       </div>
 
       <div class="set-sect">
-        <h4>팀 구성 <span>역할마다 제공자·모델 지정</span></h4>
+        <h4>누가 무슨 일을 할지 <span>역할마다 AI를 고르세요</span></h4>
         <div id="agentRows" style="display:flex;flex-direction:column;gap:10px"></div>
       </div>
 
       <div class="set-note" id="setNote">
-        이 파일을 <b>file://</b>로 열면 브라우저 보안 정책 때문에 실제 API 호출이 막힐 수 있습니다. 그때는 데모 모드를 쓰거나, 파일을 웹 주소(http)에 올려 열어 주세요. 미리보기·실행 카드는 file://에서도 그대로 열립니다.
+        파일을 그냥 열어 쓰면 실제 AI 연결이 막힐 수 있어요. 그때는 <b>연습 모드</b>를 쓰거나 웹 주소로 열어 주세요.
       </div>
     </div>
     <div class="set-foot">
@@ -990,10 +956,10 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
   <div class="sheet-wrap">
     <div class="sheet-card paste-card" role="dialog" aria-modal="true" aria-labelledby="pasteTitle">
       <button class="room-close close-mini" id="pasteClose" type="button" aria-label="닫기">✕</button>
-      <h3 id="pasteTitle">📥 브리핑 붙여넣기</h3>
-      <p>아침·저녁 브리핑을 <b>텍스트</b>나 <b>JSON</b>으로 붙여넣으면 고른 방의 브리핑 탭에 항목으로 쌓입니다. 수량·링크·체크 표시는 그대로 살아납니다.</p>
+      <h3 id="pasteTitle">＋ 내용 추가</h3>
+      <p>오늘 화면에 보여줄 내용을 붙여넣으세요. 한 줄이 하나의 할 일이 돼요.</p>
       <div class="paste-row">
-        <label for="pasteRoom">넣을 방</label>
+        <label for="pasteRoom">어느 방에 넣을까요</label>
         <select id="pasteRoom">
           <option value="personal">🏡 우리집</option>
           <option value="kitchen">🍳 엄마키친</option>
@@ -1001,12 +967,12 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
           <option value="trust">🛡️ Trust Y</option>
         </select>
       </div>
-      <textarea id="pasteInput" aria-label="브리핑 붙여넣기" placeholder="# 엄마키친&#10;- [ ] 12/2 점심 주문 확정 | 19:00 마감 | https://example.com/mail&#10;- 잡채 2개 · 불고기 1kg&#10;또는 {&quot;items&quot;:[{&quot;text&quot;:&quot;AP 승인&quot;,&quot;group&quot;:&quot;업무&quot;}]}"></textarea>
+      <textarea id="pasteInput" aria-label="내용 붙여넣기" placeholder="한 줄에 하나씩 적거나 붙여넣으세요.&#10;예) 잡채 2개 · 불고기 1kg&#10;예) 보험 해지 서명하기"></textarea>
       <div class="paste-actions">
-        <button class="btn" id="pasteApply" type="button">불러오기</button>
+        <button class="btn" id="pasteApply" type="button">넣기</button>
         <button class="btn secondary" id="pasteCancel" type="button">취소</button>
       </div>
-      <p class="stip">텍스트 형식 — <b># 제목</b>은 그룹, <b>- 항목 | 상태 | 링크</b>는 한 줄, 표(|)도 읽습니다. JSON 형식 — <b>{"items":[{text, group, meta, link, done}]}</b>. 한 번에 최대 120개.</p>
+      <p class="stip">메모를 그대로 붙여넣어도 되고, 표로 되어 있어도 읽어요. 한 번에 120개까지.</p>
     </div>
   </div>
 </div>
@@ -1014,7 +980,7 @@ button,input,textarea,select{font-family:inherit;font-size:inherit;color:inherit
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":{"schedule":[{"id":"sc1","start":"2026-12-05","end":"2026-12-07","time":"","title":"주니어 골프 대회 A · 이틀","venue":"Golf Club A","addr":"City A, CA","status":"tee","note":"이틀 대회 · 티타임과 출발 시각이 캘린더에 없음"},{"id":"sc2","start":"2026-12-12","end":"2026-12-14","time":"","title":"주니어 골프 대회 B","venue":"Golf Resort B","addr":"City B, CA","status":"tee","note":"이틀 대회 · 티타임 미확정"},{"id":"sc3","start":"2026-12-19","end":"2026-12-21","time":"","title":"주니어 골프 예선 C","venue":"Golf Course C","addr":"City C, CA","status":"tee","note":"이틀 대회 · 이동 90분 이상 · 숙소 확인 필요"},{"id":"sc4","start":"2026-12-21","end":"2026-12-24","time":"","title":"주니어 골프 대회 D","venue":"Golf Club D","addr":"City D, CA","status":"check","note":"앞 대회와 날짜가 붙어 있음 · 연속 출전 여부 결정 필요"}],"followups":[{"id":"pf1","level":"red","text":"보험 해지 서류 — 서명 대기 (전자서명 리마인더)","src":"오늘 14:50 · 전자서명 서비스","act":"서명"},{"id":"pf2","level":"orange","text":"유틸리티 업체 — 미납 잔액 안내","src":"오늘 14:50 · 유틸리티 라벨","act":"금액 확인"},{"id":"pf3","level":"orange","text":"은행 — 서류 도착 통지 (D/A)","src":"오늘 14:37 · 은행","act":"서류 확인"},{"id":"pf4","level":"yellow","text":"온라인 주문 — 배송 중","src":"오늘 14:30 · 쇼핑","act":"도착 확인"}],"golf":{"qa":{"open":"18","fixing":"0","need":"0","done":"0"},"note":"QA 18건 미수정 · 대회 일정은 Golf Log에 데이터로 존재"}},"kitchen":{"cycle":[{"day":1,"orders":"채널 A","load":"보통","note":"전날 17:00 / 당일 08:00"},{"day":2,"orders":"채널 A · 마켓 · 홈페이지","load":"최대","note":"3채널 겹침 · 전날 17:00"},{"day":3,"orders":"채널 A · 마켓","load":"높음","note":"전날 17:00"},{"day":4,"orders":"마켓","load":"보통","note":"전날 17:00"},{"day":5,"orders":"—","load":"낮음","note":"카톡·스토어 오더만"},{"day":6,"orders":"—","load":"낮음","note":"배달 10–17시"},{"day":0,"orders":"휴무","load":"없음","note":"일요일 휴무"}],"exceptions":[{"id":"kx1","kind":"cancel","tone":"red","label":"메일 취소 ↔ 사이트 잔존","head":"오늘 · 배달지 A · 11:15–11:45","match":["행사일 오늘","주소 배달지 A","시간창 11:15–11:45","고객 단체 12인"],"note":"채널 취소 메일(주문번호 없음) ↔ admin 보드. 위험: 과잉 조리 → 준비표·배차에서 빠졌는지 확인","todo":"준비표 제외 확인"},{"id":"kx2","kind":"sync","tone":"amber","label":"채널 동기화 · 마감 전 확인","head":"외부 채널 오늘 15:00 \"Tomorrow's Lunch order\"","match":["행사일 내일","채널 외부 주문","마감 오늘 19:00"],"note":"내일 점심 주문이 자동 동기화됨 → 마감 전 수량·시간·주소 확인 후 주방 확정","todo":"주방 확정"},{"id":"kx3","kind":"pay","tone":"orange","label":"결제 정보 확인 요청","head":"채널 지원팀 오늘 09:43 \"payment info\"","match":["채널 외부 주문","결제 paid/unpaid"],"note":"결제 정보 회신 요청 · 미회신이면 다음 주문이 unpaid로 들어올 수 있음","todo":"회신"},{"id":"kx4","kind":"edit","tone":"blue","label":"배송 일정 변경 안내","head":"기상 경보로 인한 배송 일정 변경 (주문 5건)","match":["주문 5건","발송 오늘 08:37"],"note":"고객 안내 메일은 나갔음 → 사이트 주문의 배송일과 배차표가 같이 바뀌었는지 확인","todo":"사이트·배차 대조"}],"followups":[{"id":"kf1","level":"orange","text":"외부 채널 — 내일 점심 주문 마감 19:00 전 확정","src":"오늘 15:00 · 채널 메일","act":"확정"},{"id":"kf2","level":"orange","text":"채널 지원팀 — 결제 정보 회신","src":"오늘 09:43","act":"회신"},{"id":"kf3","level":"yellow","text":"워크스페이스 — 계좌에서 곧 인출","src":"오늘 12:39","act":"잔액 확인"}],"sync":{"admin":"catering.example.com/admin","mail":"orders@example.com","last":"외부 채널 오늘 15:00 · 취소 메일 어제 11:26"}},"minari":{"queue":[{"id":"mq1","cat":"approve","tone":"violet","label":"승인 필요","title":"패키지 최종안 승인 카드 A-0000-00","summary":"남은 결정 3건 — ① 성분표 사진 ② 기획 고르기 ③ 가격 방식","channel":"#주방 → 승인 카드","age":"오늘","link":"https://minariexpress.slack.com/","linkLabel":"승인 카드 열기","choices":[{"key":"done","label":"결정 넣었어"},{"key":"hold","label":"오늘은 보류"}]},{"id":"mq2","cat":"improve","tone":"amber","label":"케이터링 개선","title":"패키지 밥칸 최종안 3차 표 확인","summary":"10-12인 구성과 20-24인 구성이 확정 대기 · 인기 메뉴 변경 여부도 함께","channel":"#주방 · 패키지 기획 스레드","age":"오늘","link":"https://minariexpress.slack.com/","linkLabel":"원문 스레드","choices":[{"key":"as3","label":"3차안 그대로"},{"key":"rice","label":"인기메뉴도 변경"},{"key":"hold","label":"보류"}]}],"progress":["패키지 개선 — 최종안 3차 표까지 완료, 사이트·플랫폼은 아직 미반영 (승인 대기)","브랜드 분리 — 매출·원가 분리 유지, 매장 동선 재배치 진행 중","오늘 처리 — 상품 설명 문구 반영 확인 · 주문서 재발행 완료 · 대형 건 신규 주문 차단"]},"trust":{"mail":[{"id":"tm1","cat":"AP","text":"벤더 A 명세서","meta":"오늘 15:06 · 금액 확인 후 승인"},{"id":"tm2","cat":"AP","text":"벤더 B 명세서","meta":"오늘 13:45"},{"id":"tm3","cat":"AP","text":"벤더 C 명세서","meta":"오늘 12:00"},{"id":"tm4","cat":"AP","text":"벤더 A 인보이스 #000000 · Order #000000","meta":"오늘 12:40 / 11:40"},{"id":"tm5","cat":"AP","text":"벤더 D 인보이스 #0000","meta":"오늘 11:06"},{"id":"tm6","cat":"은행","text":"은행 — D/A 서류 도착","meta":"오늘 14:37 · 입금 대조 필요"},{"id":"tm7","cat":"HR","text":"급여 대행사 — 적립 안내","meta":"오늘 12:01 · 급여 반영 확인"},{"id":"tm8","cat":"차량","text":"차량 금융 — 결제 확인","meta":"오늘 12:27 · 고정비 반영"},{"id":"tm9","cat":"AR","text":"거래처 메일 확인","meta":"오늘 12:30 · 미배정 입금과 대조"}],"checks":[{"id":"tc1","text":"AP 승인 — 명세서·인보이스 금액 대조"},{"id":"tc2","text":"AR 배정 — 입금과 인보이스 매칭, 불확실은 \"미배정\""},{"id":"tc3","text":"지사 마감 확인 — 데일리 리포트 도착 여부"},{"id":"tc4","text":"직원 이슈 — 타임카드 미승인 · 신규입사 서류"}],"funds":{"weeks":["W1","W2","W3","W4"],"note":"본사 통합 마감 원칙 · 지사 자체 마감 불가 · 불확실 입금은 미배정. 내부거래 상계를 빼야 진짜 가용현금이 보입니다."},"portal":{"url":"https://trustyteam.netlify.app/","signals":[{"key":"pr","label":"미처리 구매요청"},{"key":"in","label":"입고 확인 대기"},{"key":"ar","label":"마감 안 된 수금"},{"key":"log","label":"업무일지 미제출 직원"}],"note":"포털은 PIN 로그인 + POST 전용 API라 자동 숫자는 읽기 전용 요약 엔드포인트(action=summary)를 추가한 뒤 붙입니다."},"mailLabel":"업무 메일함"}};
+window.__BRIEF_DATA__ = {"personal":{"checks":[{"id":"pf1","text":"보험 해지 서명하기","note":"어제 온 서명 요청 · 오늘까지"},{"id":"pf2","text":"요금 미납 확인하기","note":"업체에서 온 메일 · 금액 보기"},{"id":"pf3","text":"은행 서류 확인하기","note":"입금과 맞춰 보기"},{"id":"pf4","text":"택배 도착 확인하기","note":"오늘 도착 예정"}],"schedule":[{"id":"sc1","date":"2026-12-05","end":"2026-12-07","title":"주니어 골프 대회 A","place":"골프장 A","addr":"City A, CA","note":"이틀 대회 · 티타임 아직 없음"},{"id":"sc2","date":"2026-12-12","end":"2026-12-14","title":"주니어 골프 대회 B","place":"골프장 B","addr":"City B, CA","note":"이틀 대회 · 티타임 아직 없음"},{"id":"sc3","date":"2026-12-19","end":"2026-12-21","title":"주니어 골프 예선 C","place":"골프장 C","addr":"City C, CA","note":"이틀 대회 · 이동 90분 · 숙소 확인"},{"id":"sc4","date":"2026-12-21","end":"2026-12-24","title":"주니어 골프 대회 D","place":"골프장 D","addr":"City D, CA","note":"앞 대회와 붙어 있어요 · 나갈지 정하기"}]},"kitchen":{"orders":[{"id":"kx1","text":"취소된 주문이 사이트에서 빠졌는지 보기","note":"오늘 11:15 배달 · 이메일로는 취소가 왔어요","tag":"급해요"},{"id":"kx2","text":"내일 점심 주문, 오늘 7시 전에 확정하기","note":"주방에서 확정해야 해요"},{"id":"kx3","text":"결제 정보 회신하기","note":"안 하면 다음 주문이 미결제로 들어와요"},{"id":"kx4","text":"바뀐 배송일이 주문서에 들어갔는지 보기","note":"주문 5건 · 손님 안내는 나갔어요"}]},"minari":{"note":"진행 중 · 패키지 최종안 반영 준비, 매장 동선 재배치","decisions":[{"id":"mq1","tag":"승인","title":"패키지 최종안, 오늘 승인할까요?","summary":"성분표 사진, 홀리데이 기획, 가격 방식 — 3가지만 정하면 끝나요.","link":"https://minariexpress.slack.com/","linkLabel":"슬랙에서 보기","choices":[{"key":"done","label":"승인할게"},{"key":"hold","label":"오늘은 보류"}]},{"id":"mq2","tag":"케이터링","title":"명절 상차림 밥칸, 3차 안으로 갈까요?","summary":"인기 메뉴도 흰밥으로 바꿀지만 아직 못 정했어요.","link":"https://minariexpress.slack.com/","linkLabel":"슬랙에서 보기","choices":[{"key":"as3","label":"3차안 그대로"},{"key":"rice","label":"인기 메뉴도 흰밥"},{"key":"hold","label":"보류"}]}]},"trust":{"checks":[{"id":"tc1","text":"거래처 청구서 금액 맞는지 보기","note":"명세서 5건 · 인보이스 2건"},{"id":"tc2","text":"입금 들어온 것 인보이스에 붙여 두기","note":"애매하면 미배정으로 남기기"},{"id":"tc3","text":"지사 마감 보고 왔는지 확인하기","note":"애리조나 · 베가스"},{"id":"tc4","text":"직원 타임카드 승인하기","note":"미승인 건 확인"},{"id":"tc5","text":"고정비 빠짐없이 들어갔는지 보기","note":"급여 적립 · 차량 할부"}]}};
 </script>
 <script>
 (function () {
@@ -1046,28 +1012,28 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
   const ROOMS = {
     personal: {
       name: '우리집', icon: '🏡', color: '#4E9E74', x: 27, y: 43,
-      desc: '가족의 하루와 집안 살림을 챙기는 아늑한 서재 · 거실',
+      desc: '가족 일정과 집안일을 챙기는 방',
       context: '초록💚님의 "우리집" 방. 가족의 하루와 집안 살림을 챙기는 생활 방이다. 가족 일정과 준비물, 주거 관리(재산세·보험·태양광·인테리어), 주니어 스포츠 주중 연습과 주말 대회 준비가 중심이다. 주요 앱은 Golf Log와 Google Sheet 태스크 인박스다.',
       brief: { research: '일정·기록·준비물 확인', plan: '주간 계획과 우선순위', build: '골프 로그·체크리스트에 붙이기' },
       prompts: ['주니어 골프 주말 대회 준비 체크리스트', '이번 주 가족 일정 정리해줘', '집 관리(재산세·태양광) 점검 일정']
     },
     kitchen: {
       name: '엄마키친', icon: '🍳', color: '#D79A2B', x: 69, y: 42,
-      desc: '4개 매장과 온라인 주문을 챙기는 주방 · 운영 데스크',
+      desc: '주문과 매장 일을 챙기는 방',
       context: '초록💚님의 "엄마키친" 방. 한식·반찬 전문 브랜드로 여러 매장과 센트럴 키친을 운영하는 방이다. 자사몰·온라인 주문, 도매·케이터링 정산, 인력 출퇴근, 원가 관리가 주요 업무다. 목표는 원가·마진·인건비 개선이다.',
       brief: { research: '매출·원가·인력 현황 확인', plan: '개선안과 우선순위', build: 'CostManager·체크리스트로 실행' },
       prompts: ['이번 주 원가·마진 점검안', '케이터링 미수금 추적 정리', '온라인 주문 처리 동선 개선']
     },
     minari: {
       name: '미나리', icon: '🌿', color: '#6BAF6E', x: 27, y: 73,
-      desc: '케이터링·Grab & Go 매장을 키우는 보태니컬 스튜디오',
+      desc: '케이터링과 매장 결정을 챙기는 방',
       context: '초록💚님의 "미나리" 방. 별도 브랜드의 Grab & Go·케이터링 매장을 운영하며 센트럴 키친을 공유한다. 매장 동선·레이아웃 재배치를 진행 중이고, 브랜드·고객층·매출·원가는 엄마키친과 분리해 관리한다. 주요 앱은 Slack, 체크리스트 앱, 케이터링 사이트다.',
       brief: { research: '매장·고객·운영 데이터 확인', plan: '브랜드·동선 개선안', build: '슬랙·체크리스트 앱에 반영' },
       prompts: ['매장 동선 재배치안 짜줘', 'Grab & Go 메뉴 구성 제안', '미나리 손익 분리 정리']
     },
     trust: {
       name: 'Trust Y', icon: '🛡️', color: '#5C8BE0', x: 74, y: 68,
-      desc: '본사·지사 회계와 인사를 정리하는 정돈된 오피스',
+      desc: '회계와 직원 일을 챙기는 방',
       context: '초록💚님의 "Trust Y" 방. 식자재 B2B 도매 사업의 회계·인사 운영 방이다. 본사와 지사를 두고 본사 통합 마감 원칙을 지킨다. ERP·QuickBooks Online·은행 대사, 지사 데일리 리포트, 주문 입력 반자동화, 부서별 체크리스트·Sales Worklog, HR 타임카드가 주요 업무다.',
       brief: { research: '장부·지사·인사 현황 확인', plan: '마감·개선 절차 설계', build: 'ERP·시트·PWA에 붙이기' },
       prompts: ['이번 달 통합 마감 체크리스트', 'Open Bank·QBO 대사 안 맞는 항목', 'AZ 데일리 리포트 개선안']
@@ -1078,20 +1044,21 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
   const APPS = {
     personal: [
       { key: 'golf', icon: '⛳', title: 'Golf Log', url: 'https://tywholesales.github.io/golf/', tint: '#4E9E74', note: '라운드 기록 · 오프라인 지원', embed: true },
-      { key: 'inbox', icon: '📋', title: 'Google Sheet 태스크 인박스', url: 'https://docs.google.com/spreadsheets/d/1IkNyp7eMOFJoSUi4ompg17gsfScsK4tqKXsYNEmVHqY/edit', tint: '#3E7A58', note: '할 일 인박스 시트', embed: false }
+      { key: 'inbox', icon: '📋', title: '할 일 시트', url: 'https://docs.google.com/spreadsheets/d/1IkNyp7eMOFJoSUi4ompg17gsfScsK4tqKXsYNEmVHqY/edit', tint: '#3E7A58', note: '할 일을 적어 두는 시트', embed: false }
     ],
     kitchen: [
-      { key: 'shopify', icon: '🛍️', title: 'Shopify 주문관리', url: 'https://admin.shopify.com/store/ummakitchen/orders', tint: '#7FA83F', note: '주문·배송 처리', embed: false },
-      { key: 'site', icon: '🍳', title: '엄마키친 자사몰', url: 'https://ummakitchen.com', tint: '#D79A2B', note: '고객 화면 확인', embed: false },
-      { key: 'ngteco', icon: '🕒', title: 'NGTeco 출퇴근', url: 'https://office.ngteco.com', tint: '#5C8BE0', note: '매장 인력 출퇴근', embed: false }
+      { key: 'catering', icon: '🍱', title: '케이터링 관리자', url: 'https://catering.minariexpress.com/admin?tab=orders&view=kitchen', tint: '#C08A2E', note: '케이터링 주문 확인', embed: false },
+      { key: 'shopify', icon: '🛍️', title: 'Shopify 주문', url: 'https://admin.shopify.com/store/ummakitchen/orders', tint: '#7FA83F', note: '주문·배송 처리', embed: false },
+      { key: 'ngteco', icon: '🕒', title: '출퇴근 (NGTeco)', url: 'https://office.ngteco.com', tint: '#5C8BE0', note: '매장 직원 출퇴근', embed: false },
+      { key: 'site', icon: '🍳', title: '엄마키친 사이트', url: 'https://ummakitchen.com', tint: '#D79A2B', note: '고객 화면 확인', embed: false }
     ],
     minari: [
-      { key: 'slack', icon: '💬', title: 'Minari Express Slack', url: 'https://minariexpress.slack.com', tint: '#6BAF6E', note: '매장·케이터링 채널', embed: false },
-      { key: 'checklist', icon: '✅', title: '체크리스트 앱', url: 'https://schedule.minariexpress.com/checklist', tint: '#4E9E74', note: '오픈·마감 점검', embed: false },
-      { key: 'catering', icon: '🍱', title: '미나리 케이터링', url: 'https://catering.minariexpress.com', tint: '#C08A2E', note: '케이터링 문의·견적', embed: false }
+      { key: 'slack', icon: '💬', title: '미나리 Slack', url: 'https://minariexpress.slack.com', tint: '#6BAF6E', note: '매장·케이터링 채널', embed: false },
+      { key: 'checklist', icon: '✅', title: '체크리스트', url: 'https://schedule.minariexpress.com/checklist', tint: '#4E9E74', note: '오픈·마감 점검', embed: false },
+      { key: 'catering', icon: '🍱', title: '케이터링 주문', url: 'https://catering.minariexpress.com', tint: '#C08A2E', note: '케이터링 문의·견적', embed: false }
     ],
     trust: [
-      { key: 'worklog', icon: '🧾', title: '팀 업무 앱 (Sales Worklog)', url: 'https://trustyteam.netlify.app/', tint: '#5C8BE0', note: '팀 포털 · 영업 활동 기록', embed: true, editable: true },
+      { key: 'worklog', icon: '🧾', title: 'Trust Y 직원 앱', url: 'https://trustyteam.netlify.app/', tint: '#5C8BE0', note: '팀 포털 · 영업 활동 기록', embed: true, editable: true },
       { key: 'azreport', icon: '🗽', title: '아리조나 데일리 리포트', url: '', tint: '#D79A2B', note: 'AZ 지사 일일 보고', embed: false, editable: true },
       { key: 'bwise', icon: '🗄️', title: 'Bwise ERP', url: '', tint: '#3E7A58', note: '주문·재고·마감', embed: false, editable: true }
     ]
@@ -2078,8 +2045,8 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     grid.innerHTML = '';
     const pv = appsOf(activeRoom).filter(function (a) { return a.embed; });
     $('hubSub').textContent = pv.length
-      ? '카드를 누르면 새 탭에서 열립니다. ' + pv[0].title + '은(는) 방 안에서 미리보기로도 열 수 있어요.'
-      : '카드를 누르면 새 탭에서 열립니다. 대부분의 업무 앱은 보안 정책상 방 안 표시를 막아 두어 새 탭으로 엽니다.';
+      ? '새 탭에서 열려요. ' + pv[0].title + '은(는) 방 안에서 미리보기로도 볼 수 있어요.'
+      : '새 탭에서 열려요.';
 
     list.forEach(function (a) {
       const card = document.createElement('div');
@@ -2089,7 +2056,7 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
       if (a.url) {
         actions += '<button class="mini-btn primary" type="button" data-act="open">열기 ↗</button>';
         if (a.embed) actions += '<button class="mini-btn" type="button" data-act="preview">방 안 미리보기</button>';
-        else actions += '<span class="app-note">보안 정책상 새 탭에서 열림</span>';
+        else actions += '<span class="app-note">새 탭에서 열려요</span>';
       } else {
         actions += '<span class="app-note">주소를 저장하면 바로 열 수 있어요</span>';
       }
@@ -2216,13 +2183,14 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
   }
 
   /* ============================================================
-     9-B. 방별 브리핑 (첫 화면)
-     데이터(BRIEF 데이터)는 빌드가 주입합니다: window.__BRIEF_DATA__
+     9-B. 방별 '오늘' 화면 (첫 화면)
+     데이터는 빌드가 넣어 줍니다: window.__BRIEF_DATA__
      ============================================================ */
   const BD = (window.__BRIEF_DATA__ && typeof window.__BRIEF_DATA__ === 'object') ? window.__BRIEF_DATA__ : {};
   const DAY_KO = ['일', '월', '화', '수', '목', '금', '토'];
   let kakaoText = '';
   let kakaoRows = null;
+  let cashEdit = false;
 
   function bRoot(roomId) {
     const r = state.rooms[roomId];
@@ -2232,16 +2200,11 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     if (!Array.isArray(b.items)) b.items = [];
     if (!b.metrics || typeof b.metrics !== 'object') b.metrics = {};
     if (!b.choices || typeof b.choices !== 'object') b.choices = {};
-    if (!b.pillar) b.pillar = 'mail';
     return b;
   }
   function bList(roomId, key) {
     const r = BD[roomId];
     return (r && Array.isArray(r[key])) ? r[key] : [];
-  }
-  function bObj(roomId, key) {
-    const r = BD[roomId];
-    return (r && r[key] && typeof r[key] === 'object') ? r[key] : {};
   }
   function bIsDone(roomId, id) { return !!bRoot(roomId).done[id]; }
   function bToggle(roomId, id) {
@@ -2265,32 +2228,30 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
   }
   function bChoice(roomId, cardId, key) {
     const b = bRoot(roomId);
-    if (b.choices[cardId] === key) delete b.choices[cardId];
-    else b.choices[cardId] = key;
+    if (b.choices[cardId] === key) {
+      delete b.choices[cardId];
+      toast('정한 걸 취소했어요');
+    } else {
+      b.choices[cardId] = key;
+      toast('정했어요');
+    }
     save();
     renderBrief();
     renderTabCounts();
-    toast(b.choices[cardId] ? '결정을 기록했어요' : '결정을 지웠어요');
   }
 
   function briefPending(roomId) {
     const b = bRoot(roomId);
     let n = b.items.filter(function (x) { return !x.done; }).length;
-    if (roomId === 'personal') {
-      n += bList(roomId, 'followups').filter(function (x) { return !b.done[x.id]; }).length;
-    } else if (roomId === 'kitchen') {
-      n += bList(roomId, 'exceptions').filter(function (x) { return !b.done[x.id]; }).length;
-      n += bList(roomId, 'followups').filter(function (x) { return !b.done[x.id]; }).length;
-    } else if (roomId === 'minari') {
-      n += bList(roomId, 'queue').filter(function (x) { return !b.choices[x.id]; }).length;
-    } else if (roomId === 'trust') {
-      n += bList(roomId, 'mail').filter(function (x) { return !b.done[x.id]; }).length;
-      n += bList(roomId, 'checks').filter(function (x) { return !b.done[x.id]; }).length;
+    if (roomId === 'minari') {
+      n += bList(roomId, 'decisions').filter(function (x) { return !b.choices[x.id]; }).length;
+    } else {
+      n += bList(roomId, roomId === 'kitchen' ? 'orders' : 'checks').filter(function (x) { return !b.done[x.id]; }).length;
     }
     return n;
   }
 
-  /* ---------- date helpers ---------- */
+  /* ---------- 날짜 ---------- */
   function isoToDate(iso) {
     const m = String(iso || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
     if (!m) return null;
@@ -2300,249 +2261,152 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     const d = new Date();
     return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 0, 0, 0);
   }
-  function dayDiff(iso) {
-    const d = isoToDate(iso);
-    if (!d) return null;
-    return Math.round((d.getTime() - todayStart().getTime()) / 86400000);
-  }
   function mdLabel(iso) {
     const d = isoToDate(iso);
     if (!d) return '';
     return (d.getMonth() + 1) + '/' + d.getDate();
   }
-  function dLabel(diff) {
-    if (diff === null) return '';
-    if (diff === 0) return '오늘';
-    if (diff === 1) return '내일';
-    if (diff < 0) return Math.abs(diff) + '일 전';
-    return 'D-' + diff;
-  }
   function mapLink(o) {
-    const q = [o.venue, o.addr].filter(Boolean).join(', ');
+    const q = [o.place, o.venue, o.addr].filter(Boolean).join(', ');
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q || o.title || '');
   }
 
   /* ---------- 공용 조각 ---------- */
-  function chip(text, tone) {
-    return '<span class="b-chip"' + (tone ? ' data-tone="' + esc(tone) + '"' : '') + '>' + esc(text) + '</span>';
+  function section(title, more, body) {
+    return '<section class="t-card"><h3 class="t-h">' + title +
+      (more ? '<span class="t-num">' + more + '</span>' : '') + '</h3>' + body + '</section>';
   }
-  function itemRow(roomId, id, text, meta, doneFlag) {
-    return '<li class="b-item' + (doneFlag ? ' done' : '') + '">' +
-      '<button class="b-tick" type="button" data-btoggle="' + esc(id) + '" aria-pressed="' + (doneFlag ? 'true' : 'false') + '" aria-label="' + esc(text) + ' 완료 표시">✓</button>' +
-      '<span class="b-itext"><b>' + esc(text) + '</b>' + (meta ? '<span>' + esc(meta) + '</span>' : '') + '</span>' +
+  function emptyMsg(text) {
+    return '<p class="t-empty">' + esc(text) + '</p>';
+  }
+  function checkRow(roomId, item) {
+    const done = bIsDone(roomId, item.id);
+    return '<li class="t-row' + (done ? ' done' : '') + '">' +
+      '<button class="t-check" type="button" data-btoggle="' + esc(item.id) + '" aria-pressed="' + (done ? 'true' : 'false') + '" aria-label="' + esc(item.text) + ' 완료 표시">✓</button>' +
+      '<span class="t-txt" data-btoggle="' + esc(item.id) + '"><b>' + esc(item.text) + '</b>' +
+      (item.note ? '<em>' + esc(item.note) + '</em>' : '') + '</span>' +
+      (item.tag ? '<span class="t-chip">' + esc(item.tag) + '</span>' : '') +
       '</li>';
   }
-  function blockHead(title, meta, extra) {
-    return '<div class="b-bhead"><h3>' + title + '</h3>' +
-      (meta ? '<span class="meta">' + esc(meta) + '</span>' : '') +
-      '<span class="b-sp"></span>' + (extra || '') + '</div>';
+  function checkSection(roomId, title, items, emptyText) {
+    const open = items.filter(function (x) { return !bIsDone(roomId, x.id); }).length;
+    const more = items.length ? (open ? open + '개 남음' : '다 했어요') : '';
+    const body = items.length
+      ? '<ul class="t-list">' + items.map(function (x) { return checkRow(roomId, x); }).join('') + '</ul>'
+      : emptyMsg(emptyText);
+    return section(title, more, body);
   }
-  function briefToolbar(sub) {
-    return '<div class="b-top">' +
-      '<h2 class="b-t">📋 브리핑</h2>' +
-      '<span class="b-sub">' + esc(sub || (BD.stamp || '')) + '</span>' +
-      '<span class="b-sp"></span>' +
-      '<button class="mini-btn" type="button" data-paste-open="1">📥 브리핑 붙여넣기</button>' +
-      '</div>';
+  function openRows(roomId) {
+    const list = appsOf(roomId).filter(function (a) { return !!a.url; }).slice(0, 3);
+    if (!list.length) return '';
+    const body = list.map(function (a) {
+      return '<div class="t-open">' +
+        '<span class="t-ico" style="--c:' + a.tint + '" aria-hidden="true">' + a.icon + '</span>' +
+        '<b>' + esc(a.title) + '</b>' +
+        '<span class="t-pills">' +
+        (a.embed ? '<button class="t-pill" type="button" data-bapp-pv="' + esc(a.key) + '">미리보기</button>' : '') +
+        '<a class="t-pill pri" href="' + esc(a.url) + '" target="_blank" rel="noopener noreferrer">새 탭 ↗</a>' +
+        '</span></div>';
+    }).join('');
+    return section('🔗 바로 열기', '', body);
   }
-  function appButtons(key, label) {
-    return '<div class="b-acts">' +
-      '<button class="mini-btn primary" type="button" data-bapp="' + esc(key) + '">' + esc(label) + ' 새 탭 ↗</button>' +
-      '<button class="mini-btn" type="button" data-bapp-pv="' + esc(key) + '">방 안 미리보기</button>' +
-      '</div>';
+  function pastedSection(roomId) {
+    const items = bRoot(roomId).items;
+    if (!items.length) return '';
+    const body = items.map(function (x) {
+      return '<li class="t-row' + (x.done ? ' done' : '') + '">' +
+        '<button class="t-check" type="button" data-bitoggle="' + esc(x.id) + '" aria-pressed="' + (x.done ? 'true' : 'false') + '" aria-label="' + esc(x.text) + ' 완료 표시">✓</button>' +
+        '<span class="t-txt" data-bitoggle="' + esc(x.id) + '"><b>' + esc(x.text) + '</b>' +
+        (x.meta ? '<em>' + esc(x.meta) + '</em>' : '') +
+        (x.link ? '<em><a href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">열어 보기 ↗</a></em>' : '') +
+        '</span>' +
+        '<button class="t-x" type="button" data-bdel="' + esc(x.id) + '" aria-label="지우기">✕</button>' +
+        '</li>';
+    }).join('');
+    return section('📥 내가 넣은 것', items.length + '개',
+      '<ul class="t-list">' + body + '</ul>' +
+      '<div class="t-acts"><button class="t-mini" type="button" data-paste-clear="1">모두 지우기</button></div>');
   }
-
-  /* ---------- 붙여넣은 브리핑 (모든 방 공용) ---------- */
-  function pastedBlock(roomId) {
-    const b = bRoot(roomId);
-    const items = b.items || [];
-    let body;
-    if (!items.length) {
-      body = '<p class="empty b-empty"><span class="big">📥</span><span>아침·저녁 브리핑을 붙여넣으면 이 방에 항목으로 쌓입니다.<br>수량·확인 필요 표시는 그대로 남습니다.</span></p>';
-    } else {
-      const groups = [];
-      const map = {};
-      items.forEach(function (x) {
-        if (!map[x.group]) { map[x.group] = []; groups.push(x.group); }
-        map[x.group].push(x);
-      });
-      body = groups.map(function (g) {
-        const rows = map[g].slice().map(function (x) {
-          return '<li class="b-item' + (x.done ? ' done' : '') + '">' +
-            '<button class="b-tick" type="button" data-bitoggle="' + esc(x.id) + '" aria-pressed="' + (x.done ? 'true' : 'false') + '" aria-label="' + esc(x.text) + ' 완료 표시">✓</button>' +
-            '<span class="b-itext"><b>' + esc(x.text) + '</b>' +
-            (x.meta ? '<span>' + esc(x.meta) + '</span>' : '') +
-            (x.link ? '<span><a href="' + esc(x.link) + '" target="_blank" rel="noopener noreferrer">근거 열기 ↗</a></span>' : '') +
-            '</span>' +
-            '<button class="b-del" type="button" data-bdel="' + esc(x.id) + '" aria-label="항목 지우기">✕</button>' +
-            '</li>';
-        }).join('');
-        return '<div class="b-group"><h4>' + esc(g) + '</h4><ul class="b-items">' + rows + '</ul></div>';
-      }).join('');
-    }
-    return '<section class="b-block">' +
-      blockHead('📥 붙여넣은 브리핑', items.length + '개',
-        (items.length ? '<button class="ghost" type="button" data-paste-clear="1">비우기</button>' : '') +
-        '<button class="mini-btn" type="button" data-paste-open="1">추가</button>') +
-      body + '</section>';
+  function addFooter() {
+    return '<div class="t-foot"><button class="t-add" type="button" data-paste-open="1">＋ 내용 추가</button></div>';
+  }
+  function todayHead(roomId) {
+    const d = new Date();
+    const n = briefPending(roomId);
+    return '<p class="t-day">' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일 ' + DAY_KO[d.getDay()] + '요일 · ' +
+      (n ? '챙길 것 ' + n + '개' : '오늘은 다 챙겼어요') + '</p>';
   }
 
   /* ============================================================
      9-B-1. 🏡 우리집
      ============================================================ */
-  function briefPersonal() {
+  function todayPersonal() {
     const roomId = 'personal';
-    const b = bRoot(roomId);
+    const checks = bList(roomId, 'checks');
     const sch = bList(roomId, 'schedule').filter(function (s) {
-      const d = isoToDate(s.end || s.start);
+      const d = isoToDate(s.end || s.date || s.start);
       return !d || d.getTime() >= todayStart().getTime();
-    }).sort(function (x, y) { return String(x.start).localeCompare(String(y.start)); });
-    const fu = bList(roomId, 'followups');
-    const golf = bObj(roomId, 'golf');
+    }).sort(function (x, y) {
+      return String(x.date || x.start).localeCompare(String(y.date || y.start));
+    }).slice(0, 4);
 
     let schHtml;
     if (!sch.length) {
-      schHtml = '<p class="empty b-empty"><span class="big">📅</span><span>캘린더에 잡힌 일정이 없습니다.<br>브리핑을 붙여넣으면 일정 카드로 쌓입니다.</span></p>';
+      schHtml = emptyMsg('이번 주에 잡힌 일정이 없어요.');
     } else {
-      schHtml = sch.map(function (s) {
-        const diff = dayDiff(s.start);
-        const tone = s.status === 'tee' ? 'amber' : (s.status === 'check' ? 'red' : 'green');
-        const statusText = s.status === 'tee' ? '티타임 미확정' : (s.status === 'check' ? '확인 필요' : '확정');
-        const endDiff = s.end ? dayDiff(s.end) : null;
-        return '<article class="b-sched' + (b.done[s.id] ? ' done' : '') + '">' +
-          '<div class="b-date"><b>' + esc(mdLabel(s.start)) + '</b><span>' + esc(DAY_KO[isoToDate(s.start).getDay()]) + '</span><em>' + esc(dLabel(diff)) + '</em></div>' +
-          '<div class="b-sbody">' +
-            '<div class="b-stitle">' + esc(s.title) + ' ' + chip(statusText, tone) + '</div>' +
-            '<div class="b-smeta">' + (s.time ? '🕐 ' + esc(s.time) + ' · ' : '🕐 종일 · ') +
-              '📍 ' + esc([s.venue, s.addr].filter(Boolean).join(', ')) + '</div>' +
-            (s.note ? '<div class="b-smeta">' + esc(s.note) + '</div>' : '') +
-            '<div class="b-acts">' +
-              '<a class="mini-btn" href="' + esc(mapLink(s)) + '" target="_blank" rel="noopener noreferrer">지도 열기 ↗</a>' +
-              '<button class="mini-btn" type="button" data-btoggle="' + esc(s.id) + '">' + (b.done[s.id] ? '확인 취소' : '준비 완료') + '</button>' +
-            '</div>' +
-          '</div></article>';
-      }).join('');
+      schHtml = '<ul class="t-list">' + sch.map(function (s) {
+        const startIso = s.date || s.start;
+        const d = isoToDate(startIso);
+        const dow = d ? DAY_KO[d.getDay()] : '';
+        const place = [s.place, s.venue, s.addr].filter(Boolean).join(' · ');
+        return '<li class="t-sched">' +
+          '<span class="t-date"><b>' + esc(mdLabel(startIso)) + '</b><em>' + esc(dow) + '</em></span>' +
+          '<span class="t-stxt"><b>' + esc(s.title) + '</b>' +
+          (place ? '<span>' + esc(place) + '</span>' : '') +
+          (s.note ? '<em>' + esc(s.note) + '</em>' : '') +
+          '</span>' +
+          '<a class="t-map" href="' + esc(mapLink(s)) + '" target="_blank" rel="noopener noreferrer">지도</a>' +
+          '</li>';
+      }).join('') + '</ul>';
     }
 
-    const levels = { red: 0, orange: 0, yellow: 0 };
-    fu.forEach(function (f) { if (!b.done[f.id] && levels[f.level] !== undefined) levels[f.level] += 1; });
-    const fuHtml = fu.length ? '<ul class="b-items">' + fu.map(function (f) {
-      const mark = f.level === 'red' ? '🔴' : (f.level === 'orange' ? '🟠' : '🟡');
-      return itemRow(roomId, f.id, mark + ' ' + f.text, [f.src, f.act ? '→ ' + f.act : ''].filter(Boolean).join(' · '), !!b.done[f.id]);
-    }).join('') + '</ul>' : '<p class="empty b-empty"><span class="big">✉️</span><span>팔로업 항목이 없습니다.</span></p>';
-
-    const qa = golf.qa || {};
-    const qaOpen = Number(bMetric(roomId, 'qa_open', qa.open || 0)) || 0;
-    const qaFixing = Number(bMetric(roomId, 'qa_fixing', qa.fixing || 0)) || 0;
-    const qaNeed = Number(bMetric(roomId, 'qa_need', qa.need || 0)) || 0;
-    const qaDone = Number(bMetric(roomId, 'qa_done', qa.done || 0)) || 0;
-    const qaTotal = qaOpen + qaFixing + qaNeed + qaDone;
-    const qaPct = qaTotal ? Math.round((qaDone / qaTotal) * 100) : 0;
-
-    return briefToolbar('캘린더 먼저 → 메일 팔로업 → 골프 기록') +
-      '<section class="b-block">' +
-        blockHead('📅 다가오는 일정', sch.length + '건 · 캘린더 우선',
-          '<a class="mini-btn" href="https://calendar.google.com/calendar/u/0/r" target="_blank" rel="noopener noreferrer">캘린더 열기 ↗</a>') +
-        schHtml +
-        '<p class="b-note"><b>경기장 규칙</b> · 대회 일정은 코스명과 주소가 있어야 확정으로 올립니다. 주소가 비면 <b>미확정</b>으로 두고 먼저 확인합니다.</p>' +
-      '</section>' +
-      '<section class="b-block">' +
-        blockHead('✉️ 이메일 팔로업', '🔴 ' + levels.red + ' · 🟠 ' + levels.orange + ' · 🟡 ' + levels.yellow,
-          '<a class="mini-btn" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener noreferrer">받은편지함 ↗</a>') +
-        fuHtml +
-        '<p class="b-note">아침 06:50 · 저녁 18:30 스캔에서 <b>서명·납기·회신</b>만 남깁니다. 프로모션은 기본 제외.</p>' +
-      '</section>' +
-      '<section class="b-block">' +
-        blockHead('⛳ Golf Log 기록', 'QA 진행률 ' + qaPct + '%',
-          '<button class="mini-btn" type="button" data-bapp="golf">새 탭 ↗</button>' +
-          '<button class="mini-btn" type="button" data-bapp-pv="golf">방 안 미리보기</button>') +
-        '<div class="b-bar"><i id="qaBar" style="width:' + qaPct + '%"></i></div>' +
-        '<div class="b-qalbl"><span id="qaPct">' + qaDone + ' / ' + qaTotal + ' 완료 (' + qaPct + '%)</span><span id="qaLeft">남은 QA ' + (qaTotal - qaDone) + '건</span></div>' +
-        '<div class="b-qagrid">' +
-          '<label>대기<input type="number" min="0" inputmode="numeric" data-metric="qa_open" value="' + esc(bMetric(roomId, 'qa_open', qa.open || 0)) + '"></label>' +
-          '<label>수정중<input type="number" min="0" inputmode="numeric" data-metric="qa_fixing" value="' + esc(bMetric(roomId, 'qa_fixing', qa.fixing || 0)) + '"></label>' +
-          '<label>확인필요<input type="number" min="0" inputmode="numeric" data-metric="qa_need" value="' + esc(bMetric(roomId, 'qa_need', qa.need || 0)) + '"></label>' +
-          '<label>완료<input type="number" min="0" inputmode="numeric" data-metric="qa_done" value="' + esc(bMetric(roomId, 'qa_done', qa.done || 0)) + '"></label>' +
-        '</div>' +
-        '<p class="b-note"><b>연결 상태</b> · 대회·코스·레슨은 Golf Log에 이미 데이터로 있습니다. 캘린더로 보내기만 붙이면 됩니다. ' + esc(golf.note || '') + '</p>' +
-      '</section>' +
-      pastedBlock(roomId);
+    return todayHead(roomId) +
+      checkSection(roomId, '✅ 확인할 일', checks, '오늘 확인할 일이 없어요.') +
+      section('📅 이번 주 일정', sch.length ? sch.length + '개' : '', schHtml) +
+      openRows(roomId) +
+      pastedSection(roomId) +
+      addFooter();
   }
 
   /* ============================================================
      9-B-2. 🍳 엄마키친
      ============================================================ */
-  function briefKitchen() {
+  function todayKitchen() {
     const roomId = 'kitchen';
-    const b = bRoot(roomId);
-    const cyc = bList(roomId, 'cycle');
-    const ex = bList(roomId, 'exceptions');
-    const fu = bList(roomId, 'followups');
-    const sync = bObj(roomId, 'sync');
-    const todayDow = new Date().getDay();
+    const orders = bList(roomId, 'orders');
 
-    const cycHtml = cyc.map(function (c) {
-      const loadTone = c.load === '최대' ? 'red' : (c.load === '높음' ? 'amber' : (c.load === '없음' ? 'green' : 'blue'));
-      return '<li' + (c.day === todayDow ? ' data-today="true"' : '') + '>' +
-        '<b>' + esc(DAY_KO[c.day]) + '</b>' +
-        '<span class="b-corders">' + esc(c.orders) + '</span>' +
-        chip(c.load === '없음' ? '휴무' : c.load, loadTone) +
-        '<em>' + esc(c.note || '') + '</em></li>';
-    }).join('');
-
-    const exHtml = ex.length ? ex.map(function (x) {
-      const open = !b.done[x.id];
-      return '<article class="b-ex' + (open ? '' : ' done') + '">' +
-        '<div class="b-extop">' + chip(x.label, x.tone) + '<span>' + esc(x.head) + '</span></div>' +
-        '<div class="b-exmatch">' + (x.match || []).map(function (m) { return '<span>' + esc(m) + '</span>'; }).join('') + '</div>' +
-        '<div class="b-exnote">' + esc(x.note) + '</div>' +
-        '<div class="b-acts"><button class="mini-btn' + (open ? ' primary' : '') + '" type="button" data-btoggle="' + esc(x.id) + '">' + (open ? (x.todo || '확인 완료') : '되돌리기') + '</button></div>' +
-        '</article>';
-    }).join('') : '<p class="empty b-empty"><span class="big">✅</span><span>오늘 예외가 없습니다.</span></p>';
-
-    const fuHtml = fu.length ? '<ul class="b-items">' + fu.map(function (f) {
-      const mark = f.level === 'red' ? '🔴' : (f.level === 'orange' ? '🟠' : '🟡');
-      return itemRow(roomId, f.id, mark + ' ' + f.text, [f.src, f.act ? '→ ' + f.act : ''].filter(Boolean).join(' · '), !!b.done[f.id]);
-    }).join('') + '</ul>' : '';
-
-    const openEx = ex.filter(function (x) { return !b.done[x.id]; }).length;
-
-    return briefToolbar('오늘 예외 → 확정 대기 → 카톡 솔팅') +
-      '<section class="b-block">' +
-        blockHead('🗓 요일별 오더 사이클', '오늘 ' + DAY_KO[todayDow] + '요일', chip(openEx ? '예외 ' + openEx + '건' : '예외 없음', openEx ? 'red' : 'green')) +
-        '<ul class="b-cycle">' + cycHtml + '</ul>' +
-        '<p class="b-note">매일 <b>19:00 마감</b> · 마감 후 주문은 "주방 승인 필요" · 미나리 스토어·엄마키친 스토어(카톡)는 <b>21:00</b> 정리</p>' +
-      '</section>' +
-      '<section class="b-block">' +
-        blockHead('🚨 2차 검수 예외 보드', 'admin ↔ 메일 4필드 대조',
-          '<a class="mini-btn" href="https://catering.minariexpress.com/admin?tab=orders&view=kitchen" target="_blank" rel="noopener noreferrer">admin 열기 ↗</a>') +
-        exHtml +
-        '<p class="b-note"><b>매칭 키</b> = 행사일 + 배달주소 + 시간창 + 고객·인원 (취소 메일에 주문번호가 없어서 퍼지 매칭). ' +
-          '동기화: ' + esc(sync.last || '') + '</p>' +
-      '</section>' +
-      '<section class="b-block">' +
-        blockHead('🌙 저녁 카톡 오더 솔팅기', '붙여넣기 → 정리표',
-          '<button class="mini-btn" type="button" id="kakaoSample">예시 채우기</button>') +
-        '<div class="b-kakao">' +
-          '<textarea id="kakaoInput" aria-label="카카오톡 주문 붙여넣기" placeholder="카톡방 대화를 그대로 붙여넣으세요.&#10;예) 김사장 : 잡채 2개, 불고기 1kg 주세요&#10;시스템 줄(들어왔습니다·저장한 날짜)은 자동으로 지웁니다.">' + esc(kakaoText) + '</textarea>' +
-          '<div class="b-acts">' +
-            '<button class="mini-btn primary" type="button" id="kakaoParseBtn">정리하기</button>' +
-            '<button class="mini-btn" type="button" id="kakaoCopyBtn">표 복사</button>' +
-            '<button class="mini-btn" type="button" id="kakaoClearBtn">지우기</button>' +
+    return todayHead(roomId) +
+      checkSection(roomId, '📦 오늘 확인할 주문', orders, '오늘 확인할 주문이 없어요.') +
+      '<section class="t-card">' +
+        '<h3 class="t-h">💬 저녁 카톡 주문 정리<span class="t-num">붙여넣고 정리하기</span></h3>' +
+        '<div class="t-kakao">' +
+          '<textarea id="kakaoInput" aria-label="카톡 주문 붙여넣기" placeholder="카톡 대화를 그대로 붙여넣으세요.&#10;예) 김사장 : 잡채 2개, 불고기 1kg 주세요">' + esc(kakaoText) + '</textarea>' +
+          '<div class="t-acts">' +
+            '<button class="t-pill pri" type="button" id="kakaoParseBtn">정리하기</button>' +
+            '<button class="t-pill" type="button" id="kakaoCopyBtn">표 복사</button>' +
+            '<button class="t-pill" type="button" id="kakaoClearBtn">지우기</button>' +
+            '<button class="t-pill" type="button" id="kakaoSample">예시로 해보기</button>' +
           '</div>' +
-          '<div class="b-kres" id="kakaoResult"></div>' +
+          '<div class="t-kres" id="kakaoResult"></div>' +
         '</div>' +
-        '<p class="b-note"><b>정확도 규칙</b> · 수량이 없으면 추측하지 않고 비웁니다(확인 필요). "3개 말고 5개"는 마지막 값만 반영. 시스템 줄은 먼저 제거.</p>' +
+        '<p class="t-note">수량이 없으면 지어내지 않고 알려 드려요.</p>' +
       '</section>' +
-      '<section class="b-block">' +
-        blockHead('✉️ hello@ 팔로업', fu.filter(function (f) { return !b.done[f.id]; }).length + '건 대기',
-          '<a class="mini-btn" href="https://mail.google.com/mail/u/0/#inbox" target="_blank" rel="noopener noreferrer">메일 열기 ↗</a>') +
-        (fuHtml || '<p class="empty b-empty"><span class="big">✉️</span><span>팔로업 항목이 없습니다.</span></p>') +
-      '</section>' +
-      pastedBlock(roomId);
+      openRows(roomId) +
+      pastedSection(roomId) +
+      addFooter();
   }
 
-  /* ---------- 카톡 솔팅 ---------- */
+  /* ---------- 카톡 정리 ---------- */
   const KAKAO_NOISE = [
     /^\s*[-=]{2,}.*[-=]{2,}\s*$/,
     /^\s*\d{4}년\s*\d{1,2}월\s*\d{1,2}일/,
@@ -2619,33 +2483,34 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     });
     return { rows: rows, removed: removed, sourceLines: lines.filter(function (l) { return l.trim(); }).length };
   }
+  function flagLabel(flag) {
+    if (flag === '품명 없음') return '이름이 안 보여요';
+    if (flag === '수량 없음') return '수량이 없어요';
+    return flag;
+  }
   function renderKakaoResult() {
     const box = $('kakaoResult');
     if (!box) return;
     if (!kakaoRows) { box.innerHTML = ''; return; }
     const rows = kakaoRows.rows;
     if (!rows.length) {
-      box.innerHTML = '<p class="empty b-empty"><span class="big">🧾</span><span>정리할 주문 줄을 찾지 못했습니다.<br>품목과 수량이 들어간 줄을 붙여넣어 주세요.</span></p>';
+      box.innerHTML = emptyMsg('정리할 주문을 찾지 못했어요. 품목과 수량이 있는 줄을 붙여넣어 주세요.');
       return;
     }
     const ok = rows.filter(function (r) { return !r.flag; });
     const flag = rows.filter(function (r) { return !!r.flag; });
-    let html = '<div class="b-ksum">' +
-      chip('확정 가능 ' + ok.length + '줄', 'green') +
-      chip('확인 필요 ' + flag.length + '줄', flag.length ? 'red' : 'green') +
-      chip('시스템 줄 ' + kakaoRows.removed + '개 제거', 'blue') + '</div>';
+    let html = '<p class="t-kres-sum">' +
+      (ok.length ? '<b>' + ok.length + '줄</b>을 정리했어요' : '정리된 줄이 없어요') +
+      (flag.length ? ' · <em>확인 필요 ' + flag.length + '줄</em>' : '') + '</p>';
     if (ok.length) {
-      html += '<div class="b-scroll"><table class="b-table"><thead><tr><th>채널</th><th>품목</th><th>수량</th></tr></thead><tbody>' +
-        ok.map(function (r) {
-          return '<tr><td>' + esc(r.channel) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.qty + ' ' + r.unit) + '</td></tr>';
-        }).join('') + '</tbody></table></div>';
+      html += '<ul class="t-kres">' + ok.map(function (r) {
+        return '<li><b>' + esc(r.name) + '</b><span>' + esc(r.qty + ' ' + r.unit) + '</span></li>';
+      }).join('') + '</ul>';
     }
     if (flag.length) {
-      html += '<div class="b-group"><h4>검토 큐 · [확인 필요]</h4><ul class="b-items">' +
-        flag.map(function (r) {
-          return '<li class="b-item"><span class="b-itext"><b>' + esc(r.name) + ' ' + chip('[확인 필요]', 'red') + '</b>' +
-            '<span>' + esc(r.flag + ' · 원문: ' + r.raw) + '</span></span></li>';
-        }).join('') + '</ul></div>';
+      html += '<ul class="t-kres need">' + flag.map(function (r) {
+        return '<li><b>' + esc(r.raw) + '</b><span>' + esc(flagLabel(r.flag)) + '</span></li>';
+      }).join('') + '</ul>';
     }
     box.innerHTML = html;
   }
@@ -2661,189 +2526,116 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
   /* ============================================================
      9-B-3. 🌿 미나리
      ============================================================ */
-  function briefMinari() {
+  function todayMinari() {
     const roomId = 'minari';
     const b = bRoot(roomId);
-    const q = bList(roomId, 'queue');
-    const cap = 5;
-    const shown = q.slice(0, cap);
-    const rest = q.slice(cap);
-    const awaiting = q.filter(function (c) { return !b.choices[c.id]; }).length;
+    const decs = bList(roomId, 'decisions').slice(0, 4);
+    const open = decs.filter(function (x) { return !b.choices[x.id]; }).length;
 
-    const card = function (c) {
-      const chosen = b.choices[c.id] || '';
-      return '<article class="b-dec' + (chosen ? ' chosen' : '') + '" data-card="' + esc(c.id) + '">' +
-        '<div class="b-dectop">' + chip(c.label, c.tone) + '<span class="b-decch">' + esc(c.channel) + ' · ' + esc(c.age) + '</span></div>' +
-        '<p class="b-dectitle">' + esc(c.title) + '</p>' +
-        '<p class="b-decsum">' + esc(c.summary) + '</p>' +
-        '<div class="b-acts">' +
-          (c.choices || []).map(function (ch) {
-            return '<button class="b-choice" type="button" data-bchoice="' + esc(c.id) + '" data-choice="' + esc(ch.key) + '" aria-pressed="' + (chosen === ch.key ? 'true' : 'false') + '">' + esc(ch.label) + '</button>';
-          }).join('') +
-          (c.link ? '<a class="mini-btn" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + esc(c.linkLabel || '원문') + ' ↗</a>' : '') +
-        '</div>' +
-        (chosen ? '<p class="b-decstate">선택: <b>' + esc((c.choices || []).filter(function (x) { return x.key === chosen; }).map(function (x) { return x.label; })[0] || chosen) + '</b> · 다시 누르면 해제</p>' : '') +
-        '</article>';
-    };
+    let body;
+    if (!decs.length) {
+      body = emptyMsg('지금 정할 일이 없어요.');
+    } else {
+      body = decs.map(function (c) {
+        const chosen = b.choices[c.id] || '';
+        const chosenLabel = (c.choices || []).filter(function (x) { return x.key === chosen; })
+          .map(function (x) { return x.label; })[0] || '';
+        return '<article class="t-dec' + (chosen ? ' chosen' : '') + '" data-card="' + esc(c.id) + '">' +
+          (c.tag ? '<span class="t-chip soft">' + esc(c.tag) + '</span>' : '') +
+          '<p class="t-dq">' + esc(c.title) + '</p>' +
+          (c.summary ? '<p class="t-ds">' + esc(c.summary) + '</p>' : '') +
+          '<div class="t-choices">' +
+            (c.choices || []).map(function (ch) {
+              return '<button class="t-choice" type="button" data-bchoice="' + esc(c.id) + '" data-choice="' + esc(ch.key) + '" aria-pressed="' + (chosen === ch.key ? 'true' : 'false') + '">' + esc(ch.label) + '</button>';
+            }).join('') +
+            (c.link ? '<a class="t-choice link" href="' + esc(c.link) + '" target="_blank" rel="noopener noreferrer">' + esc(c.linkLabel || '슬랙에서 보기') + ' ↗</a>' : '') +
+          '</div>' +
+          (chosen ? '<p class="t-done-line">정했어요 · ' + esc(chosenLabel) + '</p>' : '') +
+          '</article>';
+      }).join('');
+    }
 
-    const restHtml = rest.length
-      ? '<details class="b-more"><summary>그 외 ' + rest.length + '건</summary>' + rest.map(card).join('') + '</details>'
-      : '';
-
-    const prog = bList(roomId, 'progress');
-
-    return briefToolbar('결정만 올라오는 방 · 최대 5건') +
-      '<section class="b-block">' +
-        blockHead('🎯 초록 결정 필요', awaiting + '건 대기 · 최대 ' + cap + '건',
-          '<a class="mini-btn" href="https://minariexpress.slack.com/" target="_blank" rel="noopener noreferrer">Slack 열기 ↗</a>') +
-        (shown.length ? shown.map(card).join('') + restHtml
-          : '<p class="empty b-empty"><span class="big">🌿</span><span>지금 결정할 안건이 없습니다.<br>새 결정이 생기면 12:30 · 20:30 다이제스트에 올라옵니다.</span></p>') +
-        '<p class="b-note">봇 장문은 1줄 요약 + 원문 링크로만. 슬랙에는 <b>읽기 전용</b> — 답장은 초록이 확인 후 보냅니다.</p>' +
-      '</section>' +
-      '<section class="b-block">' +
-        blockHead('🔁 진행 중 · 케이터링 / 브랜드 분리', prog.length + '건') +
-        (prog.length ? '<ul class="b-notes">' + prog.map(function (p) {
-          return '<li>' + esc(p) + '</li>';
-        }).join('') + '</ul>' : '<p class="b-note">진행 중 안건 없음</p>') +
-      '</section>' +
-      pastedBlock(roomId);
+    return todayHead(roomId) +
+      section('✅ 지금 결정할 일', decs.length ? (open ? open + '개 기다려요' : '다 정했어요') : '', body) +
+      (BD.minari && BD.minari.note ? '<p class="t-note">' + esc(BD.minari.note) + '</p>' : '') +
+      openRows(roomId) +
+      pastedSection(roomId) +
+      addFooter();
   }
 
   /* ============================================================
      9-B-4. 🛡️ Trust Y
      ============================================================ */
-  function briefTrust() {
-    const roomId = 'trust';
-    const b = bRoot(roomId);
-    const pillar = b.pillar === 'funds' ? 'funds' : (b.pillar === 'portal' ? 'portal' : 'mail');
-    const mail = bList(roomId, 'mail');
-    const checks = bList(roomId, 'checks');
-    const funds = bObj(roomId, 'funds');
-    const portal = bObj(roomId, 'portal');
-
-    const seg = '<div class="b-seg" role="group" aria-label="트러스트 대시보드 선택">' +
-      [['mail', '① 어드민·회계'], ['funds', '② 통합 자금'], ['portal', '③ 직원 포털']].map(function (p) {
-        return '<button type="button" data-pillar="' + p[0] + '" aria-pressed="' + (pillar === p[0] ? 'true' : 'false') + '">' + p[1] + '</button>';
-      }).join('') + '</div>';
-
-    let body = '';
-    if (pillar === 'mail') {
-      const cats = {};
-      mail.forEach(function (m) { cats[m.cat] = (cats[m.cat] || 0) + 1; });
-      const catKeys = Object.keys(cats);
-      const summary = catKeys.map(function (k) {
-        const tone = k === 'AP' ? 'amber' : (k === '은행' ? 'blue' : (k === 'HR' ? 'violet' : (k === 'AR' ? 'green' : 'orange')));
-        return chip(k + ' ' + cats[k], tone);
-      }).join('');
-      body = '<section class="b-block">' +
-          blockHead('✉️ 일일 메일 브리핑', (bObj(roomId, 'mailLabel') || '업무 메일함') + ' · 오늘 ' + mail.length + '건',
-            '<a class="mini-btn" href="https://mail.google.com/mail/u/1/#inbox" target="_blank" rel="noopener noreferrer">메일 열기 ↗</a>') +
-          '<div class="b-ksum">' + summary + '</div>' +
-          (mail.length ? '<ul class="b-items">' + mail.map(function (m) {
-            const tone = m.cat === 'AP' ? 'amber' : (m.cat === '은행' ? 'blue' : (m.cat === 'HR' ? 'violet' : (m.cat === 'AR' ? 'green' : 'orange')));
-            return itemRow(roomId, m.id, m.text, m.meta, !!b.done[m.id]) .replace('<li class="b-item', '<li class="b-item" data-cat="' + esc(m.cat) + '"');
-          }).join('') + '</ul>' : '<p class="empty b-empty"><span class="big">✉️</span><span>오늘 브리핑 항목이 없습니다.</span></p>') +
-          '<p class="b-note">분류 규칙 · <b>AP</b>(청구서·명세서) / <b>은행</b>(D/A·입금) / <b>HR</b>(급여 대행사·타임카드) / <b>AR</b>(미수금·미배정) 4분류만 남깁니다.</p>' +
-        '</section>' +
-        '<section class="b-block">' +
-          blockHead('✅ 오늘 체크리스트', checks.filter(function (c) { return !b.done[c.id]; }).length + '건 남음') +
-          (checks.length ? '<ul class="b-items">' + checks.map(function (c) {
-            return itemRow(roomId, c.id, c.text, '', !!b.done[c.id]);
-          }).join('') + '</ul>' : '') +
-          '<p class="b-note"><b>지사 확정 대기</b> · AZ 데일리·Vegas 리포트가 안 오면 여기서 독촉 문구를 복사해 보냅니다.</p>' +
-        '</section>';
-    } else if (pillar === 'funds') {
-      const weeks = Array.isArray(funds.weeks) && funds.weeks.length ? funds.weeks : ['W1', 'W2', 'W3', 'W4'];
-      const cols = [['la', 'LA 본사'], ['az', 'TY Arizona'], ['aj', 'AJ Food(Vegas)'], ['ic', '내부 상계']];
-      const rows = weeks.map(function (w) {
-        const cells = cols.map(function (c) {
-          const key = 'fund.' + w + '.' + c[0];
-          return '<td><input type="text" inputmode="numeric" data-fund="' + esc(w + '.' + c[0]) + '" data-metric="' + esc(key) + '" value="' + esc(bMetric(roomId, key, '')) + '" placeholder="—" aria-label="' + esc(w + ' ' + c[1]) + '"></td>';
-        }).join('');
-        return '<tr><th>' + esc(w) + '</th>' + cells + '<td class="b-sum" id="fund-sum-' + esc(w) + '">' + esc(fundSum(roomId, w)) + '</td></tr>';
-      }).join('');
-      body = '<section class="b-block">' +
-          blockHead('💰 AJ Food(Vegas) + TY Arizona → LA HQ', '주 단위 가용현금',
-            '<button class="mini-btn" type="button" data-fund-clear="1">값 비우기</button>') +
-          '<div class="b-scroll"><table class="b-ledger"><thead><tr><th>주</th>' +
-            cols.map(function (c) { return '<th>' + esc(c[1]) + '</th>'; }).join('') +
-            '<th>그룹 가용</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
-          '<p class="b-note"><b>' + esc(funds.note || '') + '</b></p>' +
-          '<p class="b-note">금액은 직접 넣습니다. 확정과 추정을 섞지 않고, 불확실한 입금은 <b>미배정</b>으로 남깁니다. 내부거래 상계는 음수로 더해집니다.</p>' +
-        '</section>';
-    } else {
-      const sig = Array.isArray(portal.signals) ? portal.signals : [];
-      body = '<section class="b-block">' +
-          blockHead('👥 직원 포털', hostOf(portal.url || ''),
-            '<button class="mini-btn primary" type="button" data-bapp="worklog">새 탭 ↗</button>' +
-            '<button class="mini-btn" type="button" data-bapp-pv="worklog">방 안 미리보기</button>') +
-          '<div class="b-qagrid">' + sig.map(function (s) {
-            return '<label>' + esc(s.label) + '<input type="number" min="0" inputmode="numeric" data-metric="sig_' + esc(s.key) + '" value="' + esc(bMetric(roomId, 'sig_' + s.key, '')) + '" placeholder="—"></label>';
-          }).join('') + '</div>' +
-          '<p class="b-note">' + esc(portal.note || '') + '</p>' +
-        '</section>';
+  function cashValue(roomId, key) {
+    let v = bMetric(roomId, 'cash_' + key, '');
+    if (v === '') {
+      v = bMetric(roomId, 'fund.W1.' + key, '');
     }
-
-    return briefToolbar('아침 06:30 · 밤 22시 대조') + seg + body + pastedBlock(roomId);
+    return v === undefined || v === null ? '' : String(v);
   }
-  function fundSum(roomId, week) {
-    const b = bRoot(roomId);
-    const keys = ['la', 'az', 'aj', 'ic'];
+  function moneyText(raw) {
+    if (String(raw).trim() === '') return '—';
+    const n = Number(String(raw).replace(/[^0-9.\-]/g, ''));
+    if (!isFinite(n)) return '—';
+    return (n < 0 ? '-' : '') + '$' + Math.abs(Math.round(n)).toLocaleString('en-US');
+  }
+  function cashTotal(roomId) {
     let any = false;
     let sum = 0;
-    keys.forEach(function (k) {
-      const raw = b.metrics['fund.' + week + '.' + k];
-      if (raw === undefined || raw === '') return;
+    ['la', 'az', 'aj'].forEach(function (k) {
+      const raw = cashValue(roomId, k);
+      if (String(raw).trim() === '') return;
       const n = Number(String(raw).replace(/[^0-9.\-]/g, ''));
-      if (!isFinite(n) || n === 0 && String(raw).replace(/[^0-9]/g, '') === '') return;
+      if (!isFinite(n)) return;
       any = true;
       sum += n;
     });
     if (!any) return '—';
     return (sum < 0 ? '-' : '') + '$' + Math.abs(Math.round(sum)).toLocaleString('en-US');
   }
+  function cashCard(roomId) {
+    const rows = [['la', 'LA 본사'], ['az', '애리조나'], ['aj', '베가스']];
+    const body = cashEdit
+      ? '<ul class="t-cash edit">' + rows.map(function (r) {
+          return '<li><span>' + r[1] + '</span><input type="text" inputmode="numeric" data-metric="cash_' + r[0] + '" value="' + esc(cashValue(roomId, r[0])) + '" placeholder="—" aria-label="' + r[1] + ' 현금"></li>';
+        }).join('') + '<li class="sum"><span>합계</span><b id="cashSum">' + cashTotal(roomId) + '</b></li></ul>'
+      : '<ul class="t-cash">' + rows.map(function (r) {
+          return '<li><span>' + r[1] + '</span><b>' + moneyText(cashValue(roomId, r[0])) + '</b></li>';
+        }).join('') + '<li class="sum"><span>합계</span><b id="cashSum">' + cashTotal(roomId) + '</b></li></ul>';
+    return section('💰 지점별 현금',
+      '<button class="t-mini" type="button" data-cash-edit="1">' + (cashEdit ? '완료' : '수정') + '</button>',
+      body + '<p class="t-note">금액을 넣으면 합계가 바로 계산돼요.</p>');
+  }
+  function todayTrust() {
+    const roomId = 'trust';
+    const checks = bList(roomId, 'checks');
+    return todayHead(roomId) +
+      checkSection(roomId, '✅ 오늘 할 일', checks, '오늘 할 일이 없어요.') +
+      cashCard(roomId) +
+      openRows(roomId) +
+      pastedSection(roomId) +
+      addFooter();
+  }
 
   /* ============================================================
-     9-B-5. 렌더 / 계산 갱신
+     9-B-5. 렌더
      ============================================================ */
   function renderBrief() {
     if (!activeRoom) return;
     const box = $('briefBody');
     if (!box) return;
-    if (activeRoom === 'personal') box.innerHTML = briefPersonal();
-    else if (activeRoom === 'kitchen') box.innerHTML = briefKitchen();
-    else if (activeRoom === 'minari') box.innerHTML = briefMinari();
-    else box.innerHTML = briefTrust();
+    if (activeRoom === 'personal') box.innerHTML = todayPersonal();
+    else if (activeRoom === 'kitchen') box.innerHTML = todayKitchen();
+    else if (activeRoom === 'minari') box.innerHTML = todayMinari();
+    else box.innerHTML = todayTrust();
     if (activeRoom === 'kitchen') renderKakaoResult();
     refreshBriefComputed();
   }
 
-  function qaStats(roomId) {
-    const qa = bObj(roomId, 'golf').qa || {};
-    const o = Number(bMetric(roomId, 'qa_open', qa.open || 0)) || 0;
-    const f = Number(bMetric(roomId, 'qa_fixing', qa.fixing || 0)) || 0;
-    const n = Number(bMetric(roomId, 'qa_need', qa.need || 0)) || 0;
-    const d = Number(bMetric(roomId, 'qa_done', qa.done || 0)) || 0;
-    return { open: o, fixing: f, need: n, done: d, total: o + f + n + d };
-  }
-
   function refreshBriefComputed() {
-    if (activeRoom === 'personal') {
-      const s = qaStats('personal');
-      const pct = s.total ? Math.round((s.done / s.total) * 100) : 0;
-      const bar = $('qaBar');
-      if (bar) bar.style.width = pct + '%';
-      const pctEl = $('qaPct');
-      if (pctEl) pctEl.textContent = s.done + ' / ' + s.total + ' 완료 (' + pct + '%)';
-      const leftEl = $('qaLeft');
-      if (leftEl) leftEl.textContent = '남은 QA ' + (s.total - s.done) + '건';
-    }
     if (activeRoom === 'trust') {
-      const weeks = (bObj('trust', 'funds').weeks || []);
-      weeks.forEach(function (w) {
-        const cell = $('fund-sum-' + w);
-        if (cell) cell.textContent = fundSum('trust', w);
-      });
+      const el = $('cashSum');
+      if (el) el.textContent = cashTotal('trust');
     }
   }
 
@@ -2863,13 +2655,13 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
   }
 
   /* ============================================================
-     9-B-6. 브리핑 붙여넣기 (텍스트 / JSON)
+     9-B-6. '＋ 내용 추가' (붙여넣기)
      ============================================================ */
   function mkItem(o, dfltGroup) {
     const link = /^https?:\/\//i.test(String(o.link || '')) ? String(o.link).slice(0, 500) : '';
     return {
       id: uid(),
-      group: String(o.group || dfltGroup || '붙여넣음').replace(/[#\[\]]/g, '').trim().slice(0, 40) || '붙여넣음',
+      group: String(o.group || dfltGroup || '내용').replace(/[#\[\]]/g, '').trim().slice(0, 40) || '내용',
       text: String(o.text || '').replace(/\s+/g, ' ').trim().slice(0, 300),
       meta: String(o.meta || '').replace(/\s+/g, ' ').trim().slice(0, 160),
       link: link,
@@ -2896,7 +2688,7 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
         const arr = Array.isArray(j) ? j : (Array.isArray(j.items) ? j.items : null);
         if (arr) {
           const items = arr.map(function (x) {
-            if (typeof x === 'string') return mkItem({ text: x }, '가져온 항목');
+            if (typeof x === 'string') return mkItem({ text: x }, '내용');
             if (!x || typeof x !== 'object') return null;
             const t = String(x.text || x.title || x.summary || '').trim();
             if (!t) return null;
@@ -2904,16 +2696,16 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
               text: t,
               meta: x.meta || x.detail || x.status || '',
               link: x.link || x.url || '',
-              group: x.group || x.section || '가져온 항목',
+              group: x.group || x.section || '내용',
               done: !!x.done
-            }, '가져온 항목');
+            }, '내용');
           }).filter(Boolean);
           return { items: items, kind: 'json' };
         }
       } catch (e) { /* JSON이 아니면 텍스트로 */ }
     }
     const items = [];
-    let group = '붙여넣음';
+    let group = '내용';
     let skippedHeader = false;
     raw.split(/\r?\n/).forEach(function (line) {
       const t = line.replace(/\s+$/, '');
@@ -2965,7 +2757,7 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     const text = $('pasteInput') ? $('pasteInput').value : '';
     const roomId = ($('pasteRoom') && $('pasteRoom').value) || activeRoom;
     const parsed = parseBriefInput(text);
-    if (!parsed.items.length) { toast('불러올 항목을 찾지 못했어요'); return; }
+    if (!parsed.items.length) { toast('넣을 내용을 찾지 못했어요'); return; }
     const b = bRoot(roomId);
     b.items = b.items.concat(parsed.items).slice(-200);
     save();
@@ -2974,7 +2766,7 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     if (activeRoom === roomId) renderBrief();
     renderTabCounts();
     renderPins();
-    toast(parsed.items.length + '개 항목을 ' + ROOMS[roomId].name + ' 방에 넣었어요' + (parsed.truncated ? ' (최대 120개)' : ''));
+    toast(parsed.items.length + '개를 ' + ROOMS[roomId].name + ' 방에 넣었어요' + (parsed.truncated ? ' (최대 120개)' : ''));
   }
 
   /* ============================================================
@@ -3430,7 +3222,7 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     return '**' + R.name + '** 방 작업방입니다. 팀장 1명 + 리서치·기획·실행 3명이 함께 움직입니다.\n\n' +
       '- 지시를 주면 팀장이 과업을 나누고, 세 명이 동시에 조사·기획·실행안을 만듭니다.\n' +
       '- 마지막에 팀장이 **결론 → 실측 증빙 → 다음 액션** 순서로 정리합니다.\n' +
-      '- 지금은 ' + (real ? '실제 API ' + real + '개 에이전트로 실행합니다.' : '데모 모드입니다. ⚙️ API 설정에서 키를 넣으면 실제 모델이 답합니다.') +
+      '- 지금은 ' + (real ? '실제 API ' + real + '개 에이전트로 실행합니다.' : '데모 모드입니다. ⚙️ AI 설정에서 키를 넣으면 실제 모델이 답합니다.') +
       '\n\n아래 예시를 눌러도 되고, 하고 싶은 일을 그대로 적어 주세요.';
   }
 
@@ -3510,8 +3302,8 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
 
     const real = AGENT_IDS.filter(isRealAgent).length;
     $('aiModeNote').textContent = state.settings.mode === 'api'
-      ? (real ? '실제 API · ' + real + '개 에이전트 연결됨' : 'API 모드 · 키가 없어 데모로 답합니다')
-      : '데모 모드 · 팀장 → 팀원 3명 → 종합 흐름을 그대로 체험합니다';
+      ? (real ? '실제 AI · ' + real + '개 연결됨' : '키가 없어 연습 모드로 답해요')
+      : '연습 모드 · 팀장 → 팀원 3명 → 정리 순서를 그대로 볼 수 있어요';
 
     const bar = $('runBar');
     if (busy && runRoom === activeRoom) bar.hidden = false;
@@ -3623,7 +3415,7 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     });
     save();
     if (activeRoom) renderAI();
-    toast(s.mode === 'api' ? 'API 설정을 저장했어요' : '데모 모드로 저장했어요');
+    toast(s.mode === 'api' ? 'AI 설정을 저장했어요' : '연습 모드로 저장했어요');
   }
 
   function clearKeys() {
@@ -3759,8 +3551,8 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
     if (bbox) {
       bbox.addEventListener('click', function (e) {
         const el = e.target && e.target.closest ? e.target.closest(
-          '[data-btoggle],[data-bapp],[data-bapp-pv],[data-bchoice],[data-pillar],[data-bitoggle],[data-bdel],' +
-          '[data-paste-open],[data-paste-clear],[data-fund-clear],#kakaoParseBtn,#kakaoCopyBtn,#kakaoClearBtn,#kakaoSample'
+          '[data-btoggle],[data-bapp],[data-bapp-pv],[data-bchoice],[data-bitoggle],[data-bdel],' +
+          '[data-cash-edit],[data-paste-open],[data-paste-clear],#kakaoParseBtn,#kakaoCopyBtn,#kakaoClearBtn,#kakaoSample'
         ) : null;
         if (!el || !activeRoom) return;
         const rid = activeRoom;
@@ -3768,9 +3560,8 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
         if (el.hasAttribute('data-bapp')) { briefOpenApp(el.getAttribute('data-bapp'), false); return; }
         if (el.hasAttribute('data-bapp-pv')) { briefOpenApp(el.getAttribute('data-bapp-pv'), true); return; }
         if (el.hasAttribute('data-bchoice')) { bChoice(rid, el.getAttribute('data-bchoice'), el.getAttribute('data-choice')); return; }
-        if (el.hasAttribute('data-pillar')) {
-          bRoot(rid).pillar = el.getAttribute('data-pillar');
-          save();
+        if (el.hasAttribute('data-cash-edit')) {
+          cashEdit = !cashEdit;
           renderBrief();
           return;
         }
@@ -3794,19 +3585,15 @@ window.__BRIEF_DATA__ = {"stamp":"샘플 데이터 · 매일 갱신","personal":
           toast('붙여넣은 항목을 지웠어요');
           return;
         }
-        if (el.hasAttribute('data-fund-clear')) {
-          const b = bRoot(rid);
-          Object.keys(b.metrics).forEach(function (k) { if (k.indexOf('fund.') === 0) delete b.metrics[k]; });
-          save(); renderBrief();
-          toast('자금 표를 비웠어요');
-          return;
-        }
+
         if (el.id === 'kakaoParseBtn') {
           kakaoText = $('kakaoInput') ? $('kakaoInput').value : '';
           kakaoRows = parseKakao(kakaoText);
           renderKakaoResult();
+          const okN = kakaoRows.rows.filter(function (r) { return !r.flag; }).length;
+          const flagN = kakaoRows.rows.filter(function (r) { return !!r.flag; }).length;
           if (!kakaoRows.rows.length) toast('정리할 주문 줄을 찾지 못했어요');
-          else toast(kakaoRows.rows.length + '줄을 정리했어요 · 확인 필요 ' + kakaoRows.rows.filter(function (r) { return !!r.flag; }).length + '줄');
+          else toast(okN + '줄을 정리했어요' + (flagN ? ' · 확인 필요 ' + flagN + '줄' : ''));
           return;
         }
         if (el.id === 'kakaoCopyBtn') {
